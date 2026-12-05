@@ -73,7 +73,8 @@ const DRESS={
  niji:{name:'にじいろ ドリーム',hair:'#4fd6b2',trim:'#ff8fc4',bod:'#fff0f8',bow:'#ff5fa2',boot:'#7ab8ff',price:150,niji:1},
  hoshizora:{name:'ほしぞら ドリーム',hair:'#3fcfa8',trim:'#ffd84a',bod:'#d4d0fa',bow:'#6a5ad8',boot:'#6a5ad8',price:0,gift:1},
  sorairo:{name:'そらいろ プリンセス',hair:'#3fcfa8',trim:'#ffffff',bod:'#cfe8ff',bow:'#ff8fc4',boot:'#7ab8ff',price:0,gift:1},
- umi:{name:'マーメイド ブルー',hair:'#3fcfa8',trim:'#7ae0e0',bod:'#bfeef0',bow:'#3aa8d8',boot:'#4ac0d0',price:0,gift:1}
+ umi:{name:'マーメイド ブルー',hair:'#3fcfa8',trim:'#7ae0e0',bod:'#bfeef0',bow:'#3aa8d8',boot:'#4ac0d0',price:0,gift:1},
+ kisetsu:{name:'きせつめぐり',hair:'#3fcfa8',trim:'#ffb8d0',bod:'#fff4d8',bow:'#ff8a3a',boot:'#7acb6a',price:0,gift:1}
 };
 const FUKU={
  kiiro:{name:'きいろ',body:'#ffcf6b',btn:'#c98a2a',eri:'#ff6b6b',kutsu:'#a0603a'},
@@ -342,6 +343,34 @@ function drawOrca(o){const m=o.mood||'happy';
 function drawMarin(o){drawPerson(o,{top:'#bfeef0',hair:'#ff9fc4',long:1,legs:'#3fc0c8'});
  poly([-9,-13,9,-13,6,-3,-6,-3],'#3fc0c8');g.strokeStyle=C('#7ae0e0');g.lineWidth=1;for(const [x,y] of [[-4,-10],[2,-10],[-1,-7],[4,-7],[-4,-5],[1,-4]]){g.beginPath();g.arc(x,y,1.8,0,Math.PI);g.stroke()}
  poly([-5,-4,-16,0,-13,4,-3,1,0,-1,3,1,13,4,16,0,5,-4],'#7ae0e0');circ(-9,-50,2.6,'#fff0a8');circ(-6,-52,1.8,'#ffffff')}
+// ----- その6 きせつの くに の こたち -----
+const drawMogu=o=>{drawAnimal(o,{body:'#6e5e64',belly:'#a8969c',face:'#ffd6c8',nose:'#ff8fa8',bigNose:1});ell(-11,-12,4,3,'#ffc8b8',0.4);ell(11,-12,4,3,'#ffc8b8',-0.4)};
+function drawPiyo(o){drawBird(o,{body:'#ffe45a',belly:'#fff4b0',wing:'#ffd02a',beak:'#ff9a3a',cheek:'#ffb0a0'});
+ poly([-9,-19,-6,-25,-3,-20,0,-26,3,-20,6,-25,9,-19,9,-17,-9,-17],'#ffffff');g.strokeStyle=C('#e6dcc8');g.lineWidth=0.8;g.beginPath();g.moveTo(-9,-17);g.lineTo(9,-17);g.stroke()}
+function drawAsa(o){drawPerson(o,{top:'#9fc0ff',hair:'#5a3a2a',legs:'#ffe0c8'});
+ g.strokeStyle=C('#4fa84a');g.lineWidth=1.6;g.beginPath();g.moveTo(10,-48);g.quadraticCurveTo(16,-56,10,-60);g.stroke();
+ poly([-2,-50,-12,-62,8,-62],'#7a7aff');circ(-2,-62,10,'#7a7aff');circ(-2,-62,6,'#b8b8ff');circ(-2,-62,2.5,'#ffffff');ell(12,-58,4,2.5,'#6fcf6f',0.6)}
+function drawKabu(o){const m=o.mood||'happy';g.strokeStyle=C('#4a2a10');g.lineWidth=1.6;g.lineCap='round';
+ for(const s of [-1,1]){g.beginPath();g.moveTo(s*6,-10);g.lineTo(s*13,-6);g.lineTo(s*14,0);g.stroke();g.beginPath();g.moveTo(s*6,-14);g.lineTo(s*14,-15);g.lineTo(s*16,-10);g.stroke()}
+ ell(0,-12,11,10,'#7a4420');g.strokeStyle=C('#5a3010');g.lineWidth=1;g.beginPath();g.moveTo(0,-21);g.lineTo(0,-3);g.stroke();ell(-4,-15,2.5,4,'#a86a3a',0.3);
+ circ(0,-25,7.5,'#5a3018');poly([-2,-31,2,-31,3,-40,6,-46,1,-42,-1,-38],'#4a2810');circ(5,-45,2,'#4a2810');
+ eyes(0,-25,3.4,m,0.6,'#ffffff');mouth(0,-21.5,m,0.5)}
+function drawTon(o){const m=o.mood||'happy';const fl=Math.sin((o.t||0)/90)*0.15;
+ g.globalAlpha=0.6;ell(-11,-22,11,3.5,'#e8f6ff',-0.25+fl);ell(11,-22,11,3.5,'#e8f6ff',0.25-fl);ell(-10,-17,10,3,'#e8f6ff',0.35-fl);ell(10,-17,10,3,'#e8f6ff',-0.35+fl);g.globalAlpha=1;
+ g.strokeStyle=C('#c8dcec');g.lineWidth=0.6;g.beginPath();g.ellipse(-11,-22,11,3.5,-0.25+fl,0,7);g.ellipse(11,-22,11,3.5,0.25-fl,0,7);g.stroke();
+ for(let i=0;i<6;i++)circ(0,-14+i*3.2,2.3-i*0.12,'#ff5a3a');ell(0,-20,4,4.5,'#ff6a4a');circ(0,-28,6,'#ff7a5a');circ(-3.5,-30,3,'#a83a2a');circ(3.5,-30,3,'#a83a2a');
+ circ(-3,-30.8,1,'#ffffff');circ(4,-30.8,1,'#ffffff');mouth(0,-25.5,m,0.45)}
+function drawMino(o){const m=o.mood||'happy';g.strokeStyle=C('#8a6a4a');g.lineWidth=1;g.beginPath();g.moveTo(0,-48);g.lineTo(0,-36);g.stroke();
+ ell(0,-18,9,17,'#a8825a');for(const [x,y,c] of [[-4,-28,'#c8a06a'],[4,-22,'#8a6a3a'],[-3,-14,'#d0a870'],[4,-8,'#b8905a'],[-5,-6,'#9a7848'],[2,-32,'#bf9a62']])ell(x,y,4.5,2.6,c,0.5);
+ circ(0,-33,6.5,'#5a4a3a');eyes(0,-34,2.8,m,0.55,'#ffffff');mouth(0,-30.5,m,0.4);ell(-4.5,-31,1.2,0.8,'#ffb0c0');ell(4.5,-31,1.2,0.8,'#ffb0c0')}
+const drawKojo=o=>{drawAnimal(o,{body:'#ffffff',outline:1,belly:'#ffffff',ear:'round',earIn:'#ffd8e0',feet:'#f4f4f8',nose:'#3a2a2a'});ell(13,-4,3.5,5,'#ffffff',0.6);ell(15,-1,2.6,3,'#3a3036',0.6)};
+function drawKururi(o){const m=o.mood||'happy';const tt=(o.t||0)/1400;const SC4=['#ffa8c8','#ffd84a','#ff9a4a','#8ec8ff'];
+ for(let i=0;i<4;i++){const a=tt+i*Math.PI/2;ell(Math.cos(a)*15,-24+Math.sin(a)*15,7,9,SC4[i],a+Math.PI/2)}
+ rrf(-5,-8,4,8,2,'#a8b8d8');rrf(1,-8,4,8,2,'#a8b8d8');
+ circO(0,-24,13,'#fffaf0','#d0c4e0');for(let i=0;i<12;i++){const a=i*Math.PI/6;circ(Math.cos(a)*10.5,-24+Math.sin(a)*10.5,i%3===0?1.3:0.7,'#c8b8d8')}
+ eyes(0,-27,4,m,0.7,'#3a2a2a');mouth(0,-20.5,m,0.55);ell(-7,-21,1.8,1.1,'#ffb0c0');ell(7,-21,1.8,1.1,'#ffb0c0');
+ star(0,-41,4,'#ffd84a',tt)}
+const drawHamu=o=>drawAnimal(o,{body:'#f2c48a',belly:'#fff6e6',ear:'round',earIn:'#ffb8c0',face:'#fff6e6',nose:'#ff8fa8',bow:'#7acb6a'});
 const SEALS=['ハート','ほし','リボン','おはな','にじ','いちご','おつきさま','クローバー','おうかん','キャンディ','くもさん','ペンちゃん'];
 function drawSeal(i,x,y,s){g.save();g.translate(x,y);g.scale(s,s);
  circ(0,0,16,'#ffffff');g.strokeStyle='#ffd0e4';g.lineWidth=1.5;g.beginPath();g.arc(0,0,16,0,7);g.stroke();
@@ -603,9 +632,57 @@ Object.assign(EN,{
   hints:[['うたを わらわれたの… へたって いわれた','だから もう うたわない'],['うたが すきだったのに すきって いえない','わたしの こえ、 へん なのかな'],['また わらわれたら どうしよう','でも… ほんとうは うたいたい']],
   ans:[['マリンの こえ、 だいすきだよ','もっと じょうずに なってね','パン たべる？','ねむいの？'],['すきな ことは すきで いいんだよ','へんな こえだね','いっしょに さがそう！','はしって あそぼう！'],['いっしょに うたおう！','もう うたわなくて いいよ','どんぐり さがそう！','はしって あそぼう！']],
   phaseLine:['…だいすき？ わたしの こえが？ でも…','…すきで いいの？ でも…'],ok:['…ほんとう？'],ng:['……！（こえが こおって いく）'],
-  after:['…ら、 ら、 ら… こえが でた！','うみの みんなが ききに きて くれた…！','ユーピー、 いっしょに うたって くれて ありがとう。'],map:['ら〜ら〜 いっしょに うたお！'],zukan:'しんかいに すむ にんぎょ。 うたが だいすき。'}
+  after:['…ら、 ら、 ら… こえが でた！','うみの みんなが ききに きて くれた…！','ユーピー、 いっしょに うたって くれて ありがとう。'],map:['ら〜ら〜 いっしょに うたお！'],zukan:'しんかいに すむ にんぎょ。 うたが だいすき。'},
+ mogu:{want:'あたらしい クラスで だいじょうぶって いって ほしい',name:'もぐらの モグ',tip:'モグは あたらしい クラスが どきどきで、 つちから でて こられないペン。',short:'モグ',draw:drawMogu,bs:2.5,ms:0.72,zs:1.5,max:32,atk:'こおりの つち',proj:'acorn',speed:1180,win:0.64,regen:2,coin:80,
+  intro:'はるなんか こなくて いい！ ずっと つちの なかに いるんだ！',
+  hints:[['はるに なったら あたらしい クラス…','しらない こばっかりで どきどき する'],['ともだち できなかったら どうしよう','ひとりぼっちに なっちゃうかも']],
+  ans:[['どきどき するよね。 わたしも そうだった','どきどき なんて へんだよ','おにごっこ しよう！','ねむいの？'],['はじめに わたしが ともだちに なるよ','ひとりでも へいきでしょ','さくらを みよう！','パン たべる？']],
+  phaseLine:['…ユーピーも どきどき したの？ でも…'],ok:['…ほんとう？'],ng:['やっぱり でたく ない！'],
+  after:['…つちの なかが あったかく なった。','ぼく、 そとに でて みる！ ともだちに なって くれて ありがとう！'],map:['はるの つちは ふかふか！ もう どきどき しても へいき！'],zukan:'つちの なかに すむ もぐら。 はるに なると そとに でて くる。'},
+ piyo:{want:'がまん しなくて いいよって いって ほしい',name:'ひよこの ピヨ',tip:'ピヨは おねえちゃんに なって、 あまえるのを がまん してるペン。',short:'ピヨ',draw:drawPiyo,bs:2.6,ms:0.8,zs:1.6,max:34,atk:'こおりの はね',proj:'feather',speed:1170,win:0.64,regen:2,coin:80,
+  intro:'ピヨは おねえちゃん だから、 ひとりで できるの！ こないで！',
+  hints:[['いもうとが うまれて おねえちゃんに なったの','だから あまえちゃ だめなの'],['ほんとうは ぎゅって して ほしい','でも いったら こまらせちゃう']],
+  ans:[['おねえちゃんでも あまえて いいんだよ','おねえちゃん なんだから がまんね','ぶらんこ しよう！','ねむいの？'],['ぎゅって して ほしいって いって いいよ','ひとりで できるよね','たんぽぽ さがそう！','パン たべる？']],
+  phaseLine:['…あまえて いいの？ でも…'],ok:['…ピヨ…'],ng:['ピヨ！ ちがうの！'],
+  after:['…からが ぽろって とれた！','ママに ぎゅって してって いえたよ！ ありがとう、 ユーピー！'],map:['いもうとにも ぎゅって して あげたの！'],zukan:'はるに うまれた ひよこ。 おねえちゃんに なった。'},
+ asa:{want:'くらべなくて いいよって いって ほしい',name:'あさがおの こ アサ',tip:'アサは ほかの あさがおより さくのが おそくて、 しょんぼり してるペン。',short:'アサ',draw:drawAsa,bs:2.4,ms:0.62,zs:1.3,max:34,atk:'こおりの つる',proj:'wind',speed:1160,win:0.64,regen:2,coin:85,
+  intro:'みないで！ わたし まだ さいて ないんだから！',
+  hints:[['みんな もう さいてるのに わたしだけ まだ','わたし だめな あさがお なのかな'],['はやく さかなきゃって あせっちゃう','あせると つるが からまっちゃうの']],
+  ans:[['アサは アサの はやさで いいんだよ','はやく さいてね','すいか たべよう！','ねむいの？'],['さくの まってるね。 たのしみ！','あしたまでに さいてね','プール いこう！','パン たべる？']],
+  phaseLine:['…わたしの はやさで いいの？ でも…'],ok:['…まってて くれるの？'],ng:['やっぱり わたし だめなんだ…'],
+  after:['…つぼみが ふくらんで、 ぱっと ひらいた！','あおい はなが さいたよ！ まってて くれて ありがとう！'],map:['あさ はやく さくの。 みに きてね！'],zukan:'なつの あさに さく あさがお。 じぶんの はやさで さく。'},
+ kabu:{want:'まけても かっこいいって いって ほしい',name:'カブトムシの カブ',tip:'カブは すもうで まけて、 かっこわるいって おもってるペン。',short:'カブ',draw:drawKabu,bs:2.5,ms:0.72,zs:1.5,max:36,atk:'こおりの つの',proj:'claw',speed:1140,win:0.64,regen:3,coin:90,
+  intro:'まけた ぼくなんか みないで！ もう すもう なんか しない！',
+  hints:[['クワガタに すもうで まけたんだ','みんなに みられて はずかしかった'],['まけたら かっこわるい','つよく なきゃ カブトムシじゃ ない']],
+  ans:[['くやしかったね','なかないで','かきごおり たべよう！','ねむいの？'],['さいごまで がんばる カブは かっこいいよ','つぎは ぜったい かってね','せみ とりに いこう！','パン たべる？']],
+  phaseLine:['…くやしかった。 でも…'],ok:['…かっこいい？ ぼくが？'],ng:['ちがう！ まけたら おわりなんだ！'],
+  after:['…つのの こおりが とけた！','また すもう して みる！ かっても まけても、 ぼくは ぼくだ！'],map:['こんどは クワガタと なかよく すもう！'],zukan:'なつの きに いる カブトムシ。 すもうが すき。'},
+ ton:{want:'いっしょに かえろうって いって ほしい',name:'あかとんぼの トン',tip:'トンは ゆうやけの なかで、 かえりみちが わからなく なったペン。',short:'トン',draw:drawTon,bs:2.6,ms:0.78,zs:1.6,max:36,atk:'こおりの かぜ',proj:'wind',speed:1140,win:0.64,regen:3,coin:90,
+  intro:'こないで！ ぼく、 ひとりで かえれるもん！ …たぶん。',
+  hints:[['あそんでたら ゆうがたに なっちゃった','みんな さきに かえっちゃった'],['かえりみちが わからない','でも まいごって いうのが はずかしい']],
+  ans:[['ひとりで こころぼそかったね','もう おそいよ','どんぐり ひろおう！','ねむいの？'],['いっしょに かえろう','ひとりで かえってね','おつきみ しよう！','パン たべる？']],
+  phaseLine:['…こころぼそかった。 でも…'],ok:['…いっしょに？'],ng:['ひとりで いいもん！'],
+  after:['…はねが ひかって かるく なった！','いっしょに かえって くれて ありがとう！ ゆうやけ、 きれいだね。'],map:['あきの ゆうやけ、 だいすき！'],zukan:'あきに とぶ あかとんぼ。 ゆうやけと おなじ いろ。'},
+ mino:{want:'でて くるまで まってるよって いって ほしい',name:'みのむしの ミノ',tip:'ミノは はずかしくて、 みのから でて こられないペン。',short:'ミノ',draw:drawMino,bs:2.4,ms:0.72,zs:1.4,max:38,atk:'こおりの はっぱ',proj:'acorn',speed:1130,win:0.64,regen:3,coin:95,
+  intro:'…みないで。 みのの なかに いたいの。',
+  hints:[['みんなの まえで はなすと かおが あつく なるの','だから みのに かくれてるの'],['でて きてって いわれると もっと はずかしい','でも ほんとうは みんなと あそびたい']],
+  ans:[['はずかしい きもち、 わかるよ','はやく でて おいで','おちば あつめよう！','ねむいの？'],['でたく なるまで ここで まってるね','みのなんか とっちゃえば？','くり ひろおう！','パン たべる？']],
+  phaseLine:['…わかって くれるの？ でも…'],ok:['…まってて くれるの？'],ng:['やっぱり でたく ない…'],
+  after:['…みのから ちょっとだけ かおを だした！','ユーピーが まってて くれたから、 でて こられたよ。 ありがとう！'],map:['みのは いえ みたいな もの。 ときどき そとで あそぶの！'],zukan:'はっぱの みのに すむ みのむし。 はずかしがりや。'},
+ kojo:{want:'いろが かわっても コジョは コジョって いって ほしい',name:'おこじょの コジョ',tip:'コジョは ふゆに なって けが しろく なったら、 「だれ？」って いわれたペン。',short:'コジョ',draw:drawKojo,bs:2.5,ms:0.72,zs:1.5,max:40,atk:'こおりの ゆきだま',proj:'snow',speed:1120,win:0.64,regen:3,coin:100,
+  intro:'みないで！ こんな しろい ぼく、 ぼくじゃ ない！',
+  hints:[['なつは ちゃいろ だったのに しろく なっちゃった','ともだちに 「だれ？」って いわれたの'],['ちがう ぼくに なっちゃったみたい','もう だれも わかって くれない']],
+  ans:[['「だれ？」って いわれて かなしかったね','しろい ほうが へんだよ','ゆきだるま つくろう！','ねむいの？'],['いろが かわっても コジョは コジョだよ','ちゃいろに もどってね','そり すべろう！','パン たべる？']],
+  phaseLine:['…かなしかった。 でも…'],ok:['…ぼくは ぼく？'],ng:['やっぱり ぼくじゃ ない…'],
+  after:['…からだが ぽかぽか して きた！','しろくても ちゃいろでも ぼくは ぼく！ ありがとう、 ユーピー！'],map:['ゆきの なかだと しろい ぼくは かくれんぼ めいじん！'],zukan:'ふゆに なると けが しろく なる おこじょ。'},
+ kururi:{want:'どの きせつも すきって いって ほしい',name:'きせつの とけいの せい クルリ',tip:'クルリは きせつを まわす とけいの せい。 「この きせつ いや」って いわれて、 とけいを とめちゃったペン。',short:'クルリ',draw:drawKururi,bs:2.3,ms:0.72,zs:1.3,max:66,boss:1,atk:'こおりの はり',proj:'snow',speed:1120,win:0.64,regen:3,hits:[2,2,2],coin:220,
+  intro:'もう きせつなんか まわさない！ ずっと とまってれば いいんだ！',
+  hints:[['なつは あつくて いや、 ふゆは さむくて いや','みんな そう いうんだ'],['いやな きせつを まわす ぼくも いらないんだ','だから とけいを とめたの'],['また まわしたら また いやって いわれる','それが こわいんだ']],
+  ans:[['いやって いわれて つらかったね','とめたら だめでしょ','ゆきがっせん しよう！','ねむいの？'],['はるも なつも あきも ふゆも すきだよ','なつだけ あれば いいよ','すいか たべよう！','パン たべる？'],['いっしょに 1ねんを まわそう','ずっと とめて おいて','おつきみ しよう！','はしって あそぼう！']],
+  phaseLine:['…つらかった。 でも…','…どの きせつも？ でも…'],ok:['…ほんとう？'],ng:['ちがう！ どうせ いやなんでしょ！'],
+  after:['…とけいの はりが、 カチッと うごいた！','はる、 なつ、 あき、 ふゆ… また まわりだした！','ユーピー、 どの きせつも すきって いって くれて ありがとう。'],map:['いまは どの きせつかな？ いっしょに かぞえよう！'],zukan:'はる なつ あき ふゆを まわす とけいの せい。'}
 });
-const ZUKAN=['milk','cocoa','pote','kurumi','meme','holly','mofu','suno','lili','popo','frol','luna','pipi','don','kero','maimai','kinon','chikuri','uru','stella','goro','fuwa','churi','soyo','piko','kon','kuu','ryu','miru','serena','choki','kara','ruka','nyoro','yura','puku','orca','marin'];
+const ZUKAN=['milk','cocoa','pote','kurumi','meme','holly','mofu','suno','lili','popo','frol','luna','pipi','don','kero','maimai','kinon','chikuri','uru','stella','goro','fuwa','churi','soyo','piko','kon','kuu','ryu','miru','serena','choki','kara','ruka','nyoro','yura','puku','orca','marin','mogu','piyo','asa','kabu','ton','mino','kojo','kururi'];
 const STAT={
  jii:{name:'おじいさん',draw:drawJii,cold:'おじいさんが カチコチに こおってる… うごかない。',warm:['おや、 わしは ねむって おったのかの？ ありがとうよ、 ユーピー。','きたの もりにも カチコチの こが いるそうじゃ。']},
  kenta:{name:'ケンタくん',draw:drawKenta,cold:'ケンタくんが カチコチに こおってる… うごかない。',warm:['ユーピー！ さむかったー！ たすけて くれて ありがとう！','まちの どこかに キラキラが かくれてるんだって！']},
@@ -616,7 +693,8 @@ const STAT={
  tokei:{name:'パンダの パンパンせんせい',draw:drawPanda,label:'とけい'},
  nazo:{name:'きつねの ルンせんせい',draw:drawRun,label:'なぞなぞ'},
  kanji:{name:'コアラの ユーカせんせい',draw:drawYuka,label:'かんじ'},
- kakijun:{name:'たぬきの ポコせんせい',draw:drawPoko,label:'かきじゅん'}
+ kakijun:{name:'たぬきの ポコせんせい',draw:drawPoko,label:'かきじゅん'},
+ kisetsu:{name:'ハムスターの ハムせんせい',draw:drawHamu,label:'きせつ'}
 };
 
 // ===================== マップ =====================
@@ -627,7 +705,7 @@ const MAPS={
   'T.H...H.T',
   'T.......T',
   'T..F.F..T',
-  'T.......T',
+  '<.......T',
   'TWW...H.T',
   'TWW.....T',
   'T...F...T',
@@ -637,7 +715,7 @@ const MAPS={
   'T.......T',
   'TTTTTTTTT'],
   npcs:[{id:'ena',x:2,y:12,st:1},{id:'cocoa',x:3,y:2},{id:'ruru',x:7,y:2,st:1},{id:'milk',x:6,y:4},{id:'pote',x:5,y:9},{id:'jii',x:6,y:7,st:1},{id:'kenta',x:3,y:11,st:1}],
-  friends:['milk','cocoa','pote'],exl:{'>':'がっこう'},
+  friends:['milk','cocoa','pote'],exl:{'>':'がっこう','<':'きせつ'},
   hidden:[{k:'m1',x:1,y:1,item:'coin',n:10},{k:'m2',x:8,y:5,item:'candy'},{k:'m3',x:4,y:6,item:'hoshi'},{k:'m4',x:1,y:8,item:'coin',n:10},{k:'m5',x:7,y:11,item:'coin',n:15},{k:'m6',x:2,y:9,item:'cocoa'},{k:'m7',x:0,y:11,item:'coin',n:20}]},
  hana:{name:'はなの もり',rows:[
   'TTTTTTTTT',
@@ -874,6 +952,78 @@ MAPS.shinkai={name:'しんかい',rows:[
   npcs:[{id:'ena',x:6,y:12,st:1},{id:'marin',x:4,y:2}],
   friends:['marin'],
   hidden:[{k:'s1',x:1,y:1,item:'coin',n:50},{k:'s2',x:7,y:5,item:'hoshi'},{k:'s3',x:1,y:9,item:'candy'},{k:'s4',x:7,y:11,item:'coin',n:50},{k:'s5',x:4,y:7,item:'cocoa'}]};
+MAPS.haru={name:'はるの のはら',season:'haru',exl:{'>':'まち'},rows:[
+  'SSSS^SSSS',
+  'S.......S',
+  'S.F.F.F.S',
+  'S.......S',
+  'S..S....S',
+  'S.......S',
+  'S.F...F.S',
+  'S.......>',
+  'S..WW...S',
+  'S..WW.F.S',
+  'S.......S',
+  'S.F.....S',
+  'S.......S',
+  'SSSSSSSSS'],
+  npcs:[{id:'ena',x:1,y:12,st:1},{id:'kisetsu',x:6,y:3,st:1,qz:'kisetsu'},{id:'mogu',x:2,y:5},{id:'piyo',x:5,y:10}],
+  friends:['mogu','piyo'],
+  hidden:[{k:'ha1',x:0,y:3,item:'coin',n:40},{k:'ha2',x:3,y:4,item:'hoshi'},{k:'ha3',x:7,y:12,item:'candy'},{k:'ha4',x:8,y:10,item:'coin',n:40},{k:'ha5',x:1,y:8,item:'cocoa'}]};
+MAPS.natsu={name:'なつの はら',season:'natsu',rows:[
+  'TTTT^TTTT',
+  'T.......T',
+  'T.G...G.T',
+  'T.......T',
+  'T..WWW..T',
+  'T..WWW..T',
+  'T.......T',
+  'T.G...G.T',
+  'T.......T',
+  'T.#.....T',
+  'T.......T',
+  'T.G...G.T',
+  'T.......T',
+  'TTTTvTTTT'],
+  npcs:[{id:'ena',x:6,y:12,st:1},{id:'kisetsu',x:1,y:8,st:1,qz:'kisetsu'},{id:'asa',x:2,y:3},{id:'kabu',x:6,y:9}],
+  friends:['asa','kabu'],
+  hidden:[{k:'na1',x:2,y:2,item:'coin',n:45},{k:'na2',x:6,y:7,item:'hoshi'},{k:'na3',x:2,y:9,item:'candy'},{k:'na4',x:8,y:5,item:'coin',n:45},{k:'na5',x:7,y:1,item:'cocoa'}]};
+MAPS.aki={name:'あきの やま',season:'aki',rows:[
+  'MMMM^MMMM',
+  'M.......M',
+  'M.M...M.M',
+  'M.......M',
+  'M...#...M',
+  'M.......M',
+  'M.M...M.M',
+  'M.......M',
+  'M.......M',
+  'M..WW...M',
+  'M..WW.M.M',
+  'M.......M',
+  'M.......M',
+  'MMMMvMMMM'],
+  npcs:[{id:'ena',x:1,y:12,st:1},{id:'kisetsu',x:6,y:12,st:1,qz:'kisetsu'},{id:'ton',x:5,y:5},{id:'mino',x:6,y:8}],
+  friends:['ton','mino'],
+  hidden:[{k:'ak1',x:2,y:2,item:'coin',n:50},{k:'ak2',x:4,y:4,item:'hoshi'},{k:'ak3',x:6,y:10,item:'candy'},{k:'ak4',x:0,y:7,item:'coin',n:50},{k:'ak5',x:7,y:1,item:'cocoa'}]};
+MAPS.fuyu={name:'ふゆの むら',season:'fuyu',rows:[
+  'TTTTTTTTT',
+  'T.......T',
+  'T.H...H.T',
+  'T.......T',
+  'T.......T',
+  'T.Y...Y.T',
+  'T.......T',
+  'T...H...T',
+  'T.......T',
+  'T.......T',
+  'T.Y.....T',
+  'T.......T',
+  'T.......T',
+  'TTTTvTTTT'],
+  npcs:[{id:'ena',x:1,y:12,st:1},{id:'kisetsu',x:6,y:12,st:1,qz:'kisetsu'},{id:'kojo',x:6,y:9},{id:'kururi',x:4,y:1}],
+  friends:['kojo','kururi'],
+  hidden:[{k:'fu1',x:2,y:5,item:'coin',n:55},{k:'fu2',x:6,y:5,item:'hoshi'},{k:'fu3',x:2,y:10,item:'candy'},{k:'fu4',x:8,y:3,item:'coin',n:55},{k:'fu5',x:7,y:11,item:'cocoa'}]};
 const ROOFS=['#ff8a8a','#7ab8ff','#ffb35a','#b89aff'];
 
 // ===================== セーブ =====================
@@ -926,15 +1076,15 @@ const P={x:4,y:12,path:[],talk:null,penT:{x:4,y:12},pen:{x:4,y:12},last:{x:4,y:1
 let mode='title';
 let B=null;
 let ST={scene:'room'};
-let dispWarm={machi:0,hana:0,manabi:1,mizuumi:0,oshiro:0,fukamori:0,kinoko:0,oka:0,kumo:0,sora:0,niji:0,hama:0,umi:0,shinkai:0};
+let dispWarm={machi:0,hana:0,manabi:1,mizuumi:0,oshiro:0,fukamori:0,kinoko:0,oka:0,kumo:0,sora:0,niji:0,hama:0,umi:0,shinkai:0,haru:0,natsu:0,aki:0,fuyu:0};
 let snow=[];for(let i=0;i<55;i++)snow.push({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*2.2,v:18+Math.random()*30,d:Math.random()*6});
 let menuMode=null; // 'shop' | 'bag' | 'zukan'
 
 function warmOf(id){const m=MAPS[id];if(!m.friends.length)return 1;return m.friends.filter(f=>S.friends[f]).length/m.friends.length}
 function npcAt(x,y){return MAPS[S.map].npcs.find(n=>n.x===x&&n.y===y)}
-const EXITS={machi:{'^':['hana',4,12],'>':['manabi',1,11]},hana:{'v':['machi',4,1],'<':['fukamori',7,7,()=>!!S.end2,'この さきは つめたい かぜが ふいてて まだ いけないペン… さきに こおりの おしろへ いくペン！']},manabi:{'<':['machi',7,11]},mizuumi:{'v':['hana',4,2],'^':['oshiro',4,12]},oshiro:{'v':['mizuumi',4,1]},fukamori:{'>':['hana',1,7],'^':['kinoko',4,12]},kinoko:{'v':['fukamori',4,1],'^':['oka',4,12]},oka:{'v':['kinoko',4,1],'^':['kumo',4,12,()=>!!S.end3,'まだ そらへの みちが ないペン…']},kumo:{'v':['oka',4,1],'^':['sora',4,12]},sora:{'v':['kumo',4,1],'^':['niji',4,12]},niji:{'v':['sora',4,1],'<':['hama',7,7,()=>!!S.end4,'まだ うみへの みちが ないペン…']},hama:{'>':['niji',1,7],'^':['umi',4,12]},umi:{'v':['hama',4,1],'^':['shinkai',4,12]},shinkai:{'v':['umi',4,1]}};
+const EXITS={machi:{'^':['hana',4,12],'>':['manabi',1,11],'<':['haru',7,7,()=>!!S.end5,'この さきは きせつの くに。 うみの そこまで とかしたら いけるペン！']},haru:{'>':['machi',1,5],'^':['natsu',4,12]},natsu:{'v':['haru',4,1],'^':['aki',4,12]},aki:{'v':['natsu',4,1],'^':['fuyu',4,12]},fuyu:{'v':['aki',4,1]},hana:{'v':['machi',4,1],'<':['fukamori',7,7,()=>!!S.end2,'この さきは つめたい かぜが ふいてて まだ いけないペン… さきに こおりの おしろへ いくペン！']},manabi:{'<':['machi',7,11]},mizuumi:{'v':['hana',4,2],'^':['oshiro',4,12]},oshiro:{'v':['mizuumi',4,1]},fukamori:{'>':['hana',1,7],'^':['kinoko',4,12]},kinoko:{'v':['fukamori',4,1],'^':['oka',4,12]},oka:{'v':['kinoko',4,1],'^':['kumo',4,12,()=>!!S.end3,'まだ そらへの みちが ないペン…']},kumo:{'v':['oka',4,1],'^':['sora',4,12]},sora:{'v':['kumo',4,1],'^':['niji',4,12]},niji:{'v':['sora',4,1],'<':['hama',7,7,()=>!!S.end4,'まだ うみへの みちが ないペン…']},hama:{'>':['niji',1,7],'^':['umi',4,12]},umi:{'v':['hama',4,1],'^':['shinkai',4,12]},shinkai:{'v':['umi',4,1]}};
 function exitOpen(ch){const e=EXITS[S.map]&&EXITS[S.map][ch];if(e&&e[3])return e[3]();if(ch==='^')return warmOf(S.map)>=1;return true}
-function bossLocked(id){if(id==='holly')return !(S.friends.kurumi&&S.friends.meme);if(id==='frol')return !S.friends.popo;if(id==='stella')return !(S.friends.chikuri&&S.friends.uru);if(id==='ryu')return !(S.friends.piko&&S.friends.kon&&S.friends.kuu);if(id==='serena')return !S.friends.miru;if(id==='orca')return !(S.friends.nyoro&&S.friends.yura&&S.friends.puku);return false}
+function bossLocked(id){if(id==='holly')return !(S.friends.kurumi&&S.friends.meme);if(id==='frol')return !S.friends.popo;if(id==='stella')return !(S.friends.chikuri&&S.friends.uru);if(id==='ryu')return !(S.friends.piko&&S.friends.kon&&S.friends.kuu);if(id==='serena')return !S.friends.miru;if(id==='orca')return !(S.friends.nyoro&&S.friends.yura&&S.friends.puku);if(id==='kururi')return !S.friends.kojo;return false}
 function tileAt(x,y){const m=MAPS[S.map];if(x<0||y<0||x>=9||y>=14)return 'T';return m.rows[y][x]}
 function walk(x,y){if(x<0||y<0||x>=9||y>=14)return false;const ch=tileAt(x,y);if(npcAt(x,y))return false;if('.F@'.includes(ch))return true;if('^v<>'.includes(ch))return exitOpen(ch);return false}
 function bfs(goal){const sx=Math.round(P.x),sy=Math.round(P.y);const key=(x,y)=>y*9+x;const prev=new Map();prev.set(key(sx,sy),-1);const q=[[sx,sy]];
@@ -948,7 +1098,7 @@ function hiddenAt(x,y){return MAPS[S.map].hidden.find(h=>h.x===x&&h.y===y&&!S.fo
 function giveItem(id,n){if(id==='coin'){S.coins+=n;return}S.items[id]=(S.items[id]||0)+(n||1)}
 function itemLabel(h){return h.item==='coin'?h.n+' コイン':ITEMS[h.item].name}
 function pickHidden(h){S.found[h.k]=1;giveItem(h.item,h.n);save();h.item==='coin'?sfx.coin():sfx.get();
- const where='.F'.includes(tileAt(h.x,h.y))?'':tileAt(h.x,h.y)==='T'?'きの かげに ':tileAt(h.x,h.y)==='H'?'いえの うらに ':tileAt(h.x,h.y)==='W'?'こおりの すきまに ':tileAt(h.x,h.y)==='K'?'きのこの かげに ':tileAt(h.x,h.y)==='C'?'くもの なかに ':tileAt(h.x,h.y)==='O'?'サンゴの かげに ':'いわの したに ';
+ const where='.F'.includes(tileAt(h.x,h.y))?'':tileAt(h.x,h.y)==='T'?'きの かげに ':tileAt(h.x,h.y)==='H'?'いえの うらに ':tileAt(h.x,h.y)==='W'?'こおりの すきまに ':tileAt(h.x,h.y)==='K'?'きのこの かげに ':tileAt(h.x,h.y)==='C'?'くもの なかに ':tileAt(h.x,h.y)==='O'?'サンゴの かげに ':tileAt(h.x,h.y)==='S'?'さくらの きの かげに ':tileAt(h.x,h.y)==='G'?'ひまわりの かげに ':tileAt(h.x,h.y)==='M'?'もみじの かげに ':tileAt(h.x,h.y)==='Y'?'ゆきだるまの うしろに ':'いわの したに ';
  banner(where+itemLabel(h)+'を みつけた！',1500,17);
  UI.sparkle={x:h.x*40+20,y:h.y*40+20,at:now()}}
 
@@ -1008,6 +1158,7 @@ async function newsMsgs(){
  if(S.lv>1&&!S.lvSeen){S.lvSeen=1;save();await say('ペンちゃん','ユーピー、 みんなを たすけて つよく なってたペン！ いまは レベル '+S.lv+' だペン！');await say('ペンちゃん','レベルが あがると ハートが ふえたり、 パワーが あがったり するペン！')}
  if(S.end2&&!S.ch3Msg){S.ch3Msg=1;save();await say('ペンちゃん','あれ…？ はなの もりの ひだりの ほうから、 まだ つめたい かぜが ふいてくるペン。');await say('ペンちゃん','もりの もっと おくに、 カチコチの こが いるかも！ いって みるペン！')}
  if(S.end4&&!S.ch5Msg){S.ch5Msg=1;save();await say('ペンちゃん','みて！ にじの しまの ひだりに、 うみへ つづく みちが できたペン！');await say('ペンちゃん','うみにも カチコチの こが いるかも！ いって みるペン！')}
+ if(S.end5&&!S.ch6Msg){S.ch6Msg=1;save();await say('ペンちゃん','ユーピー、 たいへんペン！ こおりは とけたのに、 さくらも さかないし、 はっぱの いろも かわらないペン。');await say('ペンちゃん','きせつの とけいが とまってるみたいペン！ ポプラの まちの ひだりに、 きせつの くにへの みちが できたペン！')}
  if(S.end3&&!S.ch4Msg){S.ch4Msg=1;save();await say('ペンちゃん','みて！ ほしの おかの うえに にじの はしが かかったペン！');await say('ペンちゃん','にじを わたると そらの うえに いけるペン！ そらにも カチコチの こが いるかも！')}}
 // ===================== きょうの 1もん（さんすう・1にち 1かい）=====================
 function dayKey(off){const d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -1082,17 +1233,19 @@ function mapTap2(tx,ty){
  if(h&&!walk(tx,ty)){const p=bfs(adjGoal(tx,ty));if(p){P.path=p;P.talk={hidden:h}}return}
  if('^<>'.includes(ch)&&!exitOpen(ch)){const p=bfs(adjGoal(tx,ty));if(p){P.path=p;P.talk={wall:ch}}return}
  if(walk(tx,ty)){const p=bfs((a,b)=>a===tx&&b===ty);if(p){P.path=p;P.talk=null}}
- else if('THWI#KCO'.includes(ch)){const p=bfs(adjGoal(tx,ty));if(p){P.path=p;P.talk={look:ch}}}
+ else if('THWI#KCOSGMY'.includes(ch)){const p=bfs(adjGoal(tx,ty));if(p){P.path=p;P.talk={look:ch,at:[tx,ty]}}}
 }
 async function penHint(){
  if(S.henSeen&&S.dm&&S.dm.day!==dayKey()){await say('ペンちゃん','まだ きょうの 1もん、 やってないペン！ やる？');const c=await choose([{t:'やる！'},{t:'あとで'}]);if(c===0){await dailyQ();return}}
  if(S.map==='manabi'){await say('ペンちゃん','せんせいに はなしかけて もんだいに ちょうせん するペン！ 3もん つづけて せいかいで シールが もらえるペン！');return}
  const mw=warmOf('machi'),hw=warmOf('hana');let t;
- const NEXT={mizuumi:'きたの みちから おしろへ いくペン！',oshiro:'おくの フロルに あいに いくペン！',fukamori:'きたの みちから きのこの もりへ いくペン！',kinoko:'きたの みちから ほしの おかへ いくペン！',oka:S.end3?'おかの うえの にじの はしから そらへ いけるペン！':'おかの うえの ステラに あいに いくペン！',kumo:'きたの みちから そらの にわへ いくペン！',sora:'きたの みちから にじの しまへ いくペン！',niji:S.end4?'にじの しまの ひだりの みちから うみへ いけるペン！':'おくの セレナに あいに いくペン！',hama:'きたの みちから うみの なかへ いくペン！',umi:'きたの みちから しんかいへ いくペン！',shinkai:'おくの マリンに あいに いくペン！'};
- const SEA=['hama','umi','shinkai'].includes(S.map);const c3=['fukamori','kinoko','oka','kumo','sora','niji','hama','umi','shinkai'].includes(S.map),c2=['mizuumi','oshiro'].includes(S.map);
- if(S.end5)t='うみの そこまで ぜんぶ とけたペン！ れんしゅうじょうで もっと つよく なったり、 キラキラを あつめたり するペン！';
- else if(S.end4&&!SEA)t='にじの しまの ひだりの みちから、 うみへ いけるペン！';
- else if(S.end3&&!['kumo','sora','niji'].includes(S.map))t='ほしの おかの うえの にじの はしから、 そらへ いけるペン！';
+ const NEXT={mizuumi:'きたの みちから おしろへ いくペン！',oshiro:'おくの フロルに あいに いくペン！',fukamori:'きたの みちから きのこの もりへ いくペン！',kinoko:'きたの みちから ほしの おかへ いくペン！',oka:S.end3?'おかの うえの にじの はしから そらへ いけるペン！':'おかの うえの ステラに あいに いくペン！',kumo:'きたの みちから そらの にわへ いくペン！',sora:'きたの みちから にじの しまへ いくペン！',niji:S.end4?'にじの しまの ひだりの みちから うみへ いけるペン！':'おくの セレナに あいに いくペン！',hama:'きたの みちから うみの なかへ いくペン！',umi:'きたの みちから しんかいへ いくペン！',shinkai:'おくの マリンに あいに いくペン！',haru:'きたの みちから なつの はらへ いくペン！',natsu:'きたの みちから あきの やまへ いくペン！',aki:'きたの みちから ふゆの むらへ いくペン！',fuyu:'おくの クルリに あいに いくペン！'};
+ const SEA=['hama','umi','shinkai'].includes(S.map);const KS=['haru','natsu','aki','fuyu'].includes(S.map);const c3=['fukamori','kinoko','oka','kumo','sora','niji','hama','umi','shinkai','haru','natsu','aki','fuyu'].includes(S.map),c2=['mizuumi','oshiro'].includes(S.map);
+ if(S.end6)t='きせつが また まわりだしたペン！ ハムせんせいの きせつの もんだいや、 れんしゅうじょうで あそぶペン！';
+ else if(S.end5&&!KS)t='ポプラの まちの ひだりの みちから、 きせつの くにへ いけるペン！';
+ else if(S.end5&&S.map==='fuyu'&&!S.friends.kojo)t='コジョに はなしかけるペン！ さむく なったら いえに はいって あったまるペン！';
+ else if(S.end4&&!SEA&&!KS)t='にじの しまの ひだりの みちから、 うみへ いけるペン！';
+ else if(S.end3&&!KS&&!['kumo','sora','niji'].includes(S.map))t='ほしの おかの うえの にじの はしから、 そらへ いけるペン！';
  else if(c3||(c2&&!S.end2)){const left=MAPS[S.map].friends.filter(f=>!S.friends[f]&&!bossLocked(f));t=left.length?(left.map(f=>EN[f].short).join('と ')+'に はなしかけるペン！ こまったら エナに きくペン！'):NEXT[S.map]}
  else if(S.end2)t='はなの もりの ひだりの みちから、 ふかい もりへ いけるペン！';
  else if(S.end)t='ホーリーに はなしかけると、 こおりの おしろへ つれて いって くれるペン！';
@@ -1109,7 +1262,8 @@ async function arrive(){
  if(t.npc)await talkTo(t.npc);
  else if(t.hidden)pickHidden(t.hidden);
  else if(t.wall){const e=EXITS[S.map]&&EXITS[S.map][t.wall];await say('ペンちゃん',(e&&e[4])||'こおりの かべで とおれないペン… この あたりの カチコチの みんなを たすけたら とけるかも！')}
- else if(t.look){const L={T:'こおった きだ。',H:'こおった いえだ。',W:'こおった いけだ。','#':'つめたい いわだ。',I:'こおりの はしらだ。',K:'こおった きのこだ。',C:'こおった くもだ。',O:'こおった サンゴだ。'};banner(L[t.look]+' なにも なさそう。',1100,16)}
+ else if(t.look==='H'&&S.map==='fuyu')await enterHouse(t.at);
+ else if(t.look){const L={T:'こおった きだ。',H:'こおった いえだ。',W:'こおった いけだ。','#':'つめたい いわだ。',I:'こおりの はしらだ。',K:'こおった きのこだ。',C:'こおった くもだ。',O:'こおった サンゴだ。',S:'さくらの きだ。',G:'ひまわりだ。',M:'もみじの きだ。',Y:'ゆきだるまだ。'};banner(L[t.look]+' なにも なさそう。',1100,16)}
 }
 async function talkTo(n){
  if(n.id==='ruru'){await shopTalk();return}
@@ -1147,6 +1301,19 @@ async function afterWin(id){
  if(S.map==='hama'&&warmOf('hama')>=1&&!S.gate7){S.gate7=1;save();await sleep(600);sfx.melt();await say('ペンちゃん','はまの こおりが とけたペン！ きたの みちから うみの なかへ いけるペン！')}
  if(S.friends.nyoro&&S.friends.yura&&S.friends.puku&&!S.orcaMsg){S.orcaMsg=1;save();await say('ペンちゃん','おくの シャチの こおりが うすく なったペン！ オルカに あいに いくペン！')}
  if(S.map==='umi'&&warmOf('umi')>=1&&!S.gate8){S.gate8=1;save();await sleep(600);sfx.melt();await say('ペンちゃん','うみの なかが とけたペン！ きたの みちから しんかいへ いけるペン！')}
+ if(S.map==='haru'&&warmOf('haru')>=1&&!S.gate9){S.gate9=1;save();await sleep(600);sfx.melt();await say('ペンちゃん','さくらが さいたペン！ はるが きたペン！');await say('ペンちゃん','きたの みちから なつの はらへ いけるペン！')}
+ if(S.map==='natsu'&&warmOf('natsu')>=1&&!S.gate10){S.gate10=1;save();await sleep(600);sfx.melt();await say('ペンちゃん','ひまわりが さいて、 せみが なきだしたペン！ なつが きたペン！');await say('ペンちゃん','きたの みちから あきの やまへ いけるペン！')}
+ if(S.map==='aki'&&warmOf('aki')>=1&&!S.gate11){S.gate11=1;save();await sleep(600);sfx.melt();await say('ペンちゃん','はっぱが あかや きいろに なったペン！ あきが きたペン！');await say('ペンちゃん','きたの みちから ふゆの むらへ いけるペン！')}
+ if(id==='kojo'&&!S.kururiMsg){S.kururiMsg=1;save();await say('ペンちゃん','おくの とけいの こおりが うすく なったペン！ クルリに あいに いくペン！')}
+ if(id==='kururi'){
+  sfx.melt();await say('','とけいの はりが まわって、 はる、 なつ、 あき、 ふゆ… きせつが また まわりだした！');
+  await say('きせつの とけいの せい クルリ','ユーピー、 これを どうぞ。 4つの きせつの いろの ドレスだよ。');
+  S.dresses.kisetsu=1;save();sfx.kira();
+  await say('','「きせつめぐり」を もらった！ 「もちもの」で きがえられるよ。');
+  await say('ペンちゃん','はるの つぎは なつ、 なつの つぎは あき、 あきの つぎは ふゆ。 そして また はるが くるペン！');
+  await say('ユーピー','クルリ、 どの きせつも いっしょに たのしもうね！');
+  S.end6=1;save();mode='endcard';
+ }
  if(id==='marin'){
   sfx.melt();await say('','マリンの うたが ひびいて、 うみ じゅうの こおりが とけていく…！');
   await say('にんぎょの マリン','ユーピー、 これを どうぞ。 うみの いろの ドレスよ。');
@@ -1193,7 +1360,8 @@ async function enaTalk(){const nm='シマエナガの エナ';
  for(const f of left){const d=EN[f];if(bossLocked(f))continue;await say(nm,d.short+'は 「'+d.want+'」 みたいだよ。')}
  await say(nm,'こまったら また きてね！ ピィ！')}
 async function quizTalk(id){const s=STAT[id];
- if(!S.quizSeen){S.quizSeen=1;save();await say(s.name,'ようこそ、 がっこうの にわへ！ せいかい すると コインが もらえるよ。');await say(s.name,'3もん つづけて せいかい すると、 シールが もらえるよ！ 「もちもの」の シールちょうに はってね。')}
+ if(id==='kisetsu'&&!S.ksSeen){S.ksSeen=1;save();await say(s.name,'こんにちは！ わたしは ハムせんせい。 きせつの もんだいを だすよ。');await say(s.name,'はる・なつ・あき・ふゆの もの、 いくつ わかるかな？ せいかい すると コインが もらえるよ！')}
+ else if(!S.quizSeen){S.quizSeen=1;save();await say(s.name,'ようこそ、 がっこうの にわへ！ せいかい すると コインが もらえるよ。');await say(s.name,'3もん つづけて せいかい すると、 シールが もらえるよ！ 「もちもの」の シールちょうに はってね。')}
  else await say(s.name,s.label+'の もんだい、 どれに する？');
  const tomo=id==='nazo';const c=await choose(QLV.map((l,i)=>({t:'★'.repeat(i+1)+' '+l[0],col:l[1]})).concat(tomo?[{t:'ともだちに だす なぞなぞ',col:'#ff9a5a'}]:[],[{t:'やめる',col:'#b8b0c8'}]),'list');
  if(tomo&&c===3){if(!S.tomoSeen){S.tomoSeen=1;save();await say(s.name,'がっこうで ともだちに なぞなぞを だして みよう！ こたえは ボタンを おすまで かくれてるよ。')}openTomo();return}if(c===(tomo?4:3))return;
@@ -1211,8 +1379,41 @@ async function changeMap(id,x,y){busy=true;UI.fade=now();S.map=id;S.x=x;S.y=y;P.
  if(id==='kumo'&&!S.kumoSeen){S.kumoSeen=1;save();await sleep(400);await say('ペンちゃん','ここは くもの みち。 そらの うえまで こおってたペン…');await say('ペンちゃん','ここの こは まちがえると こころの こおりが ふえちゃうペン！ よーく よんでね！')}
  if(id==='sora'&&!S.soraSeen){S.soraSeen=1;save();await sleep(400);await say('ペンちゃん','ここは そらの にわ。 おくに おおきな ドラゴンが いるペン…！')}
  if(id==='niji'&&!S.nijiSeen){S.nijiSeen=1;save();await sleep(400);await say('ペンちゃん','ここが にじの しま。 にじまで こおってるペン…');await say('ペンちゃん','いよいよ さいごだペン。 ユーピー、 がんばるペン！')}
+ if(id==='haru'&&!S.haruSeen){S.haruSeen=1;save();await sleep(400);await say('ペンちゃん','ここは きせつの くにの はじまり、 はるの のはら。');await say('ペンちゃん','でも さくらが こおってるペン… きせつの とけいが とまってるみたいペン。');await say('ペンちゃん','はるは さくらが さいて、 あたらしい 1ねんが はじまる きせつペン。 ハムせんせいが きせつの もんだいを だして くれるペン！')}
+ if(id==='natsu'&&!S.natsuSeen){S.natsuSeen=1;save();await sleep(400);await say('ペンちゃん','ここは なつの はら。 なつは あつくて、 ひまわりや あさがおが さく きせつペン。');await say('ペンちゃん','ほんとうは せみが ミーンミーン なく はずペン。 いまは しずかペン…')}
+ if(id==='aki'&&!S.akiSeen){S.akiSeen=1;save();await sleep(400);await say('ペンちゃん','ここは あきの やま。 あきは はっぱが あかや きいろに なって、 どんぐりが おちる きせつペン。');await say('ペンちゃん','ゆうやけが きれいな きせつでも あるペン！')}
+ if(id==='fuyu'){S.poka=POKA_MAX;if(!S.fuyuSeen){S.fuyuSeen=1;save();await sleep(400);await say('ペンちゃん','ここは ふゆの むら。 ふゆは さむくて ゆきが ふる きせつペン。 さむいペン…！');await say('ペンちゃん','そとを あるくと 「ぽかぽか」が へって いくペン。 なくなる まえに いえを タップして、 なかで あったまるペン！');await say('ペンちゃん','いえには こたつや ストーブや ヒーターが あるペン。')}}
  if(id==='manabi'&&!S.manabiSeen){S.manabiSeen=1;save();await sleep(400);await say('ペンちゃん','ここは がっこうの にわ。 ここは こおって ないペン！');await say('ペンちゃん','せんせいたちに はなしかけると もんだいを だして くれるペン！')}
  busy=false}
+
+// ===================== ふゆの いえ（ぽかぽか）=====================
+const POKA_MAX=10;
+const HOUSES=[{k:'kotatsu',name:'こたつ',lines:['こたつに はいった！ あしが ぽかぽか！','こたつは つくえの したが あったかいペン。 みかんを たべるのも ふゆの たのしみペン！','でも こたつで ねちゃうと かぜを ひくから きを つけるペン。']},
+ {k:'stove',name:'ストーブ',lines:['ストーブで あったまった！ からだが ぽかぽか！','ストーブは とっても あついから、 ちかづきすぎないペン。 すこし はなれて あったまるペン。','うえの やかんから ゆげが でてるペン。 へやが かわかないように して るんだペン。']},
+ {k:'heater',name:'ヒーター',lines:['ヒーターの まえで てを あっためた！ ぽかぽか！','ヒーターの まえに ふくや かみを おかないペン。 もえちゃうと あぶないペン。','そとから かえったら てを あらって、 あったまるペン！']}];
+function houseOf(at){const m=MAPS.fuyu;let i=0;for(let y=0;y<14;y++)for(let x=0;x<9;x++)if(m.rows[y][x]==='H'){if(at&&at[0]===x&&at[1]===y)return HOUSES[i%3];i++}return HOUSES[0]}
+async function enterHouse(at){const h=houseOf(at);P.path=[];UI.house={k:h.k,at:now()};sfx.heal();
+ await say('',h.name+'の ある いえに はいった。');
+ S.poka=POKA_MAX;save();
+ for(const l of h.lines)await say(l===h.lines[0]?'':'ペンちゃん',l);
+ UI.house=null;UI.fade=now()}
+async function coldOut(){P.path=[];P.talk=null;await say('ペンちゃん','さむくて もう うごけないペン…！ ちかくの いえで あったまるペン！');
+ const hs=[];MAPS.fuyu.rows.forEach((r,y)=>{for(let x=0;x<9;x++)if(r[x]==='H')hs.push([x,y])});
+ let best=hs[0],bd=1e9;for(const h of hs){const d=Math.abs(h[0]-P.x)+Math.abs(h[1]-P.y);if(d<bd){bd=d;best=h}}
+ const nx=best[0],ny=best[1]+1;P.x=nx;P.y=ny;P.pen={x:nx,y:ny};P.penT={x:nx,y:ny};P.last={x:nx,y:ny};S.x=nx;S.y=ny;
+ await enterHouse(best)}
+function drawHouseRoom(t){const H_=UI.house;g.fillStyle='#ffe9d2';g.fillRect(0,0,360,560);g.fillStyle='#e8c49a';g.fillRect(0,330,360,230);
+ for(let i=0;i<9;i++){g.fillStyle=i%2?'#e2bc90':'#ecca9e';g.fillRect(i*40,330,40,230)}
+ rrf(220,60,110,90,8,'#a87a4a');rrf(228,68,94,74,4,'#cfe6ff');for(let i=0;i<10;i++){const x=232+((i*37+t/30)%86),y=72+((i*53+t/14)%66);circ(x,y,2,'#ffffff')}g.fillStyle='#a87a4a';g.fillRect(272,68,4,74);
+ if(H_.k==='kotatsu'){rrf(150,250,190,80,10,'#ff9a8a');rrf(140,236,210,18,6,'#c88a5a');for(let i=0;i<4;i++)poly([160+i*44,330,182+i*44,330,171+i*44,344],'#ff7a6a');
+  for(const [x,y] of [[220,230],[240,226],[262,230]]){circ(x,y,9,'#ffa53a');circ(x,y-8,2,'#5fb86a')}}
+ else if(H_.k==='stove'){rrf(140,250,80,110,10,'#5a6a7a');rrf(150,290,60,40,6,'#ff8a3a');for(let i=0;i<3;i++){g.globalAlpha=0.5+0.5*Math.sin(t/150+i);ell(165+i*15,310,5,9,'#ffd84a');g.globalAlpha=1}
+  rrf(160,226,40,26,10,'#c0c8d0');rrf(196,232,14,6,3,'#c0c8d0');for(let i=0;i<3;i++){g.globalAlpha=0.4;circ(204+Math.sin(t/300+i)*4,214-i*12-((t/40)%12),5+i,'#ffffff');g.globalAlpha=1}}
+ else{rrf(130,270,100,80,12,'#f4f4f8');rrf(140,282,80,46,6,'#ff7a4a');for(let i=0;i<4;i++){g.strokeStyle=C('#ffc06a');g.lineWidth=2;g.beginPath();g.moveTo(146,290+i*10);g.lineTo(214,290+i*10);g.stroke()}
+  g.globalAlpha=0.35;for(let i=0;i<3;i++){g.strokeStyle='#ff9a5a';g.lineWidth=2;g.beginPath();g.arc(180,250-i*8-((t/60)%8),20+i*6,3.6,5.8);g.stroke()}g.globalAlpha=1}
+ ent(drawYupi,90,430,1.6,{hen:0,mood:'happy',t,fuku:S.fuku});ent(drawPen,270,436,1.6,{mood:'happy'});
+ for(let i=0;i<6;i++){const a=t/700+i;g.globalAlpha=0.6;heart(100+i*34,170+Math.sin(a)*8,6,'#ff9cc6');g.globalAlpha=1}
+ text('ぽかぽか まんたん！',180,30,18,'#ff6a3a','center','#ffffff')}
 
 // ===================== おみせ =====================
 async function shopTalk(){
@@ -1247,6 +1448,7 @@ function drawArena(t){const L=arenaList();text('できた かず '+(S.arenaWins|
  if(pages>1){rrf(ZPREV[0],ZPREV[1],ZPREV[2],ZPREV[3],22,aPage>0?'#ff9cc6':'#e8e0ea');text('◀',ZPREV[0]+ZPREV[2]/2,ZPREV[1]+22,18,'#ffffff');rrf(ZNEXT[0],ZNEXT[1],ZNEXT[2],ZNEXT[3],22,aPage<pages-1?'#ff9cc6':'#e8e0ea');text('▶',ZNEXT[0]+ZNEXT[2]/2,ZNEXT[1]+22,18,'#ffffff')}}
 function openMenu(m){menuMode=m;sfx.tap()}
 let zPage=0,bagTab='dress';const TAB_D=[14,300,160,28],TAB_F=[180,300,166,28];const BAGSLOT=[112,16,128,34];const ZPREV=[14,586,76,44],ZNEXT=[270,586,76,44];const CLOSE_TOP=[250,14,98,40],CLOSE_BOT=[100,586,160,44],SEALBTN=[180,58,166,26];
+function dressRect(i){const n=Object.keys(DRESS).length;return n>10?[14+(i%6)*56,330+Math.floor(i/6)*128,52,122]:[14+(i%5)*67,330+Math.floor(i/5)*128,63,122]}
 function menuTap(x,y){
  if(menuMode==='tomo'){tomoTap(x,y);return}
  if(menuMode==='quiz'){if(inR(x,y,CLOSE_TOP)){sfx.tap();menuMode=null;Q=null;return}quizTap(x,y);return}
@@ -1263,7 +1465,7 @@ function menuTap(x,y){
  else if(menuMode==='bag'&&inR(x,y,TAB_D)){sfx.tap();bagTab='dress'}
  else if(menuMode==='bag'&&inR(x,y,TAB_F)){sfx.tap();bagTab='fuku'}
  else if(menuMode==='bag'&&bagTab==='fuku'){Object.keys(FUKU).forEach((k,i)=>{const rect=[14+(i%5)*67,334+Math.floor(i/5)*124,63,118];if(inR(x,y,rect)){S.fuku=k;save();sfx.kira();banner(FUKU[k].name+'の ふくに きがえた！',1000,17)}})}
- else if(menuMode==='bag'){Object.keys(DRESS).forEach((k,i)=>{const rect=[14+(i%5)*67,330+Math.floor(i/5)*128,63,122];if(inR(x,y,rect)&&S.dresses[k]){S.dress=k;save();sfx.kira();banner(DRESS[k].name+'に きがえた！',1000,17)}})}
+ else if(menuMode==='bag'){Object.keys(DRESS).forEach((k,i)=>{const rect=dressRect(i);if(inR(x,y,rect)&&S.dresses[k]){S.dress=k;save();sfx.kira();banner(DRESS[k].name+'に きがえた！',1000,17)}})}
 }
 
 // ===================== がっこうの もんだい =====================
@@ -1333,7 +1535,22 @@ function genKakijun(){const t=Math.random()<0.65?'which':'count';
  const all=Object.assign({},KAKU);Object.keys(STROKES).forEach(k=>all[k]=STROKES[k].length);const k=pick(Object.keys(all));const n=all[k];
  const o=new Set([n]);while(o.size<3){const v=n+pick([-2,-1,1,2]);if(v>=1)o.add(v)}
  return {q:'「'+k+'」は なんかくで かく？',ans:[...o].map(v=>v+' かく'),big:k}}
-const QGEN={math:genMath,kotoba:genKotoba,tokei:genTokei,nazo:genNazo,kanji:genKanji,kakijun:genKakijun};
+// ===== きせつの もんだい（ハムせんせい）=====
+const KS4=['はる','なつ','あき','ふゆ'];
+const KSI={はる:['さくら','たんぽぽ','チューリップ','つくし','おたまじゃくし','こいのぼり','ひなまつり','にゅうがくしき','いちねんせいに なる','つばめが くる'],
+ なつ:['ひまわり','あさがお','せみ','かぶとむし','すいか','かきごおり','はなび','プール','たなばた','なつやすみ'],
+ あき:['どんぐり','もみじ','いちょう','あかとんぼ','くり','さつまいも','おつきみ','すすき','かき','おちば'],
+ ふゆ:['ゆきだるま','こたつ','つらら','おしょうがつ','おもち','クリスマス','てぶくろ','ゆきがっせん','せつぶん','おとしだま']};
+function ksOther(se,n){return shuffle(KS4.filter(x=>x!==se)).slice(0,n)}
+function genKisetsu(){const se=pick(KS4);const it=pick(KSI[se]);const o=ksOther(se,2).map(s2=>pick(KSI[s2]));return {q:se+'の ものは どれ？',ans:[it].concat(o)}}
+function hardKisetsu(lv){
+ if(lv===2){const se=pick(KS4);const it=pick(KSI[se]);return {q:'これは どの きせつ？',big:it,ans:[se].concat(ksOther(se,2))}}
+ const t=pick(['next','prev','month','odd','odd']);
+ if(t==='next'){const i=rnd(0,3);const a=KS4[(i+1)%4];return {q:KS4[i]+'の つぎに くる きせつは？',ans:[a].concat(shuffle(KS4.filter(x=>x!==a&&x!==KS4[i])).slice(0,2))}}
+ if(t==='prev'){const i=rnd(0,3);const a=KS4[(i+3)%4];return {q:KS4[i]+'の ひとつ まえの きせつは？',ans:[a].concat(shuffle(KS4.filter(x=>x!==a&&x!==KS4[i])).slice(0,2))}}
+ if(t==='month'){const mo=rnd(1,12);const se=mo>=3&&mo<=5?'はる':mo>=6&&mo<=8?'なつ':mo>=9&&mo<=11?'あき':'ふゆ';return {q:mo+'がつは どの きせつ？',ans:[se].concat(ksOther(se,2))}}
+ const se=pick(KS4);const two=shuffle(KSI[se]).slice(0,2);const os=pick(KS4.filter(x=>x!==se));return {q:'ひとつだけ ちがう きせつの ものは どれ？',ans:[pick(KSI[os])].concat(two)}}
+const QGEN={kisetsu:genKisetsu,math:genMath,kotoba:genKotoba,tokei:genTokei,nazo:genNazo,kanji:genKanji,kakijun:genKakijun};
 // ===== むずかしい もんだい（★★・★★★）=====
 function numOptsU(c,lo,hi,u){return numOpts(c,lo,hi).map(v=>v+(u||''))}
 function hardMath(lv){
@@ -1399,7 +1616,7 @@ function hardKakijun(lv){if(lv===3&&Math.random()<0.3)return genKakijun();
  const D=lv===2?KAKU2:Object.assign({},KAKU3,KAKU2);const ks=Object.keys(D).filter(k=>lv===2||KAKU3[k]||Math.random()<0.3);const k=pick(ks);const n=D[k];
  const o=new Set([n]);while(o.size<3){const v=n+pick([-2,-1,1,2]);if(v>=2)o.add(v)}
  return {q:'「'+k+'」は なんかくで かく？',ans:[...o].map(v=>v+' かく'),big:k}}
-const QHARD={math:hardMath,kotoba:hardKotoba,tokei:hardTokei,nazo:hardNazo,kanji:hardKanji,kakijun:hardKakijun};
+const QHARD={kisetsu:hardKisetsu,math:hardMath,kotoba:hardKotoba,tokei:hardTokei,nazo:hardNazo,kanji:hardKanji,kakijun:hardKakijun};
 const QLV=[['ふつう','#7acb6a'],['むずかしい','#ffa83a'],['ちょうせん','#e8584a']];
 // ===== ともだちに だす なぞなぞ（こたえは おすまで かくれる）=====
 const TOMO=[['パンは パンでも たべられない パンは？','フライパン','だいどころで つかう どうぐ'],['とりは とりでも そらを とばない とりは？','ちりとり','そうじの どうぐ'],['はしは はしでも わたれない はしは？','おはし','ごはんの ときに つかうよ'],['いすは いすでも すわれない いすは？','アイス','つめたくて あまい'],
@@ -1513,7 +1730,15 @@ const HINT={
  yura:[['ユラは だれにも みえて ないって おもってるペン。','ユーピーには どう みえてるかを いうペン。'],['ユラは いなくても おなじだって おもってるペン。','ユラが いて どんな きもちかを いうペン。']],
  puku:[['プクは じぶんも わるかったって わかってるペン。','まつより、 いっしょに うごく ことばが いいペン。'],['プクは あやまると まけだって おもってるペン。','あやまれるのは すごい ことだって つたえるペン。']],
  orca:[['オルカは ずっと ひとりで まもってたペン。','もっとを いわないで、 いままでの がんばりを みとめるペン。'],['オルカは へとへとなのに いえないペン。','たよるのを ゆるして あげるペン。'],['オルカは ぜんぶ ひとりで やろうと してるペン。','まかせないで、 なかまに なる ことばが いいペン。']],
- marin:[['マリンは うたを わらわれて かなしいペン。','じょうずに させないで、 マリンの こえを どう おもうかを いうペン。'],['マリンは すきって いうのが こわいペン。','すきな きもちを ゆるして あげるペン。'],['マリンは ほんとうは うたいたいペン。','ひとりで うたわせない ことばが いいペン。']]
+ marin:[['マリンは うたを わらわれて かなしいペン。','じょうずに させないで、 マリンの こえを どう おもうかを いうペン。'],['マリンは すきって いうのが こわいペン。','すきな きもちを ゆるして あげるペン。'],['マリンは ほんとうは うたいたいペン。','ひとりで うたわせない ことばが いいペン。']],
+ mogu:[['モグは あたらしい クラスが どきどきなんだペン。','「へんじゃ ないよ」の きもちで、 どきどきを わかって あげるペン。'],['モグは ひとりぼっちが こわいペン。','ユーピーが さいしょの なかまに なれるペン。']],
+ piyo:[['ピヨは おねえちゃん だからって がまん してるペン。','おねえちゃんでも、 の きもちを ゆるして あげるペン。'],['ピヨは ほんとうは ぎゅって して ほしいペン。','いって いいんだよ、 と せなかを おして あげるペン。']],
+ asa:[['アサは ほかの あさがおと くらべて しょんぼり してるペン。','はやい おそいじゃ なくて、 アサの ままで いいって つたえるペン。'],['アサは あせって つるが からまってるペン。','いそがせないで、 まつのが たのしみって つたえるペン。']],
+ kabu:[['カブは まけて くやしかったペン。','なかないでより、 くやしい きもちを わかって あげるペン。'],['カブは まけたら かっこわるいと おもってるペン。','かちまけより、 がんばった ところを みて いるって つたえるペン。']],
+ ton:[['トンは みんなが かえって こころぼそいペン。','おこらないで、 さみしかった きもちを わかって あげるペン。'],['トンは まいごって いえないペン。','ひとりに しない ことばが いいペン。']],
+ mino:[['ミノは みんなの まえだと はずかしいペン。','せかさないで、 はずかしい きもちを わかって あげるペン。'],['ミノは でて きてって いわれると もっと はずかしいペン。','ひっぱり ださないで、 まって いて あげるペン。']],
+ kojo:[['コジョは 「だれ？」って いわれて かなしかったペン。','いろの ことより、 かなしかった きもちを わかって あげるペン。'],['コジョは じぶんが かわっちゃったと おもってるペン。','みためが かわっても かわらない ものを つたえるペン。']],
+ kururi:[['クルリは きせつを いやって いわれて つらかったペン。','おこらないで、 つらかった きもちを わかって あげるペン。'],['クルリは じぶんも いらないと おもってるペン。','ひとつだけ じゃなくて、 ぜんぶの きせつの ことを いうペン。'],['クルリは また いやって いわれるのが こわいペン。','とめたままに しないで、 いっしょに やる ことばが いいペン。']]
 };
 async function battle(id,dd){const d=dd||EN[id];mode='battle';
  B={id,d,ice:d.max,disp:d.max,hearts:maxHearts(),maxH:maxHearts(),gauge:startGauge(),phase:0,bubble:null,parts:[],pops:[],hen:false,henT:0,lunge:0,shake:0,hurt:0,flash:0,penHop:0,beam:0,guard:null,melt:0,at:now(),practice:!!dd};
@@ -1611,6 +1836,7 @@ function update(dt,t){
   if(P.path.length&&!UI.msg&&!menuMode){const tg=P.path[0];const dx=tg.x-P.x,dy=tg.y-P.y,dist=Math.hypot(dx,dy);const step=4.6*dt;P.walk+=dt;if(Math.abs(dx)>0.01)P.dir=dx>0?1:-1;
    if(dist<=step){P.x=tg.x;P.y=tg.y;P.path.shift();P.penT={x:P.last.x,y:P.last.y};P.last={x:tg.x,y:tg.y};
     const h=hiddenAt(tg.x,tg.y);if(h)pickHidden(h);
+    if(S.map==='fuyu'&&!UI.house){if(S.poka===undefined)S.poka=POKA_MAX;S.poka=Math.max(0,S.poka-0.5);if(S.poka<=0){P.path=[];P.talk=null;run(coldOut);return}if(S.poka===3)banner('さむく なって きた…',1100,17)}
     const ch=tileAt(tg.x,tg.y);
     const ex=EXITS[S.map]&&EXITS[S.map][ch];if(ex){P.path=[];changeMap(ex[0],ex[1],ex[2]);return}
     if(!P.path.length)run(arrive)}
@@ -1628,6 +1854,7 @@ function tileDraw(ch,x,y,warm,tx,ty,m,t){
  const px=x,py=y;
  if(ch==='T'){rrf(px+16,py+22,8,16,2,'#8a6a4a');const fc=mixh('#dcecff','#5fb86a',warm);circ(px+20,py+17,14,fc);circ(px+11,py+22,9,fc);circ(px+29,py+22,9,fc);circ(px+16,py+12,5,mixh('#f4faff','#86d08a',warm));
   if(warm<1){g.globalAlpha=1-warm;ell(px+20,py+6,9,4,'#ffffff');ell(px+9,py+15,5,3,'#ffffff');g.globalAlpha=1}}
+ if(ch==='T'&&m.season==='fuyu'&&warm>=1){ell(px+20,py+6,9,4,'#ffffff');ell(px+9,py+15,5,3,'#ffffff');ell(px+31,py+15,5,3,'#ffffff')}
  else if(ch==='H'){const rc=ROOFS[(tx*3+ty)%ROOFS.length];rrf(px+5,py+16,30,22,3,'#fff3df');poly([px+1,py+19,px+20,py+3,px+39,py+19],mixh('#d6e6f5',rc,warm));rrf(px+16,py+26,8,12,2,'#b07a4a');rrf(px+8,py+21,6,6,1,mixh('#bfe0ff','#ffe58a',warm));rrf(px+26,py+21,6,6,1,mixh('#bfe0ff','#ffe58a',warm));
   if(warm<1){g.globalAlpha=1-warm;for(let i=0;i<5;i++)poly([px+5+i*7,py+18,px+9+i*7,py+18,px+7+i*7,py+24],'#e6f6ff');g.globalAlpha=1}}
  else if(ch==='W'){g.fillStyle=mix('#d4ecff','#78c4ee',warm);g.fillRect(px,py,40,40);
@@ -1641,6 +1868,14 @@ function tileDraw(ch,x,y,warm,tx,ty,m,t){
  else if(ch==='C'){const cc=mixh('#c4d6ee','#ffffff',warm);circ(px+11,py+25,10,cc);circ(px+29,py+25,10,cc);circ(px+20,py+16,12,cc);ell(px+20,py+29,17,7,cc);circ(px+16,py+12,3.5,mixh('#e6eef8','#ffffff',warm))}
  else if(ch==='K'){rrf(px+15,py+20,10,16,4,'#fff4e6');g.fillStyle=C(mixh('#cfe6ff','#ff6a6a',warm));g.beginPath();g.ellipse(px+20,py+21,15,12,0,Math.PI,0);g.fill();circ(px+13,py+15,2.6,'#ffffff');circ(px+24,py+12,2.2,'#ffffff');circ(px+28,py+18,1.8,'#ffffff');if(warm<1){g.globalAlpha=1-warm;ell(px+20,py+10,8,3,'#ffffff');g.globalAlpha=1}}
  else if(ch==='#'){ell(px+20,py+28,14,10,mixh('#c4ccd8','#a8a49a',warm));ell(px+16,py+24,5,3,'#e0e6ee')}
+ else if(ch==='S'){rrf(px+17,py+22,7,16,2,'#8a6a5a');const sc=mixh('#dce8f6','#ffc4dc',warm),sc2=mixh('#eef4fb','#ffe0ee',warm);circ(px+20,py+16,13,sc);circ(px+10,py+22,9,sc);circ(px+30,py+22,9,sc);circ(px+15,py+11,5,sc2);circ(px+26,py+18,4,sc2);
+  if(warm>0.5)for(let i=0;i<3;i++){const a=t/500+tx*1.7+i*2.1;circ(px+12+i*8+Math.sin(a)*2,py+12+((i*5+tx)%9),1.6,'#ff9cc0')}
+  if(warm<1){g.globalAlpha=1-warm;ell(px+20,py+5,9,4,'#ffffff');g.globalAlpha=1}}
+ else if(ch==='G'){g.strokeStyle=C(mixh('#b8cce0','#4f9a4a',warm));g.lineWidth=3;g.beginPath();g.moveTo(px+20,py+38);g.lineTo(px+20,py+16);g.stroke();ell(px+14,py+28,5,2.6,mixh('#c8d8e8','#6fcf6f',warm),-0.5);ell(px+26,py+24,5,2.6,mixh('#c8d8e8','#6fcf6f',warm),0.5);
+  const pc=mixh('#dfe8f2','#ffd23a',warm);for(let i=0;i<10;i++){const a=i*0.628+(warm>0.9?Math.sin(t/900)*0.1:0);ell(px+20+Math.cos(a)*8,py+12+Math.sin(a)*8,4.5,2.4,pc,a)}circ(px+20,py+12,5.5,mixh('#cfd8e2','#8a5a2a',warm))}
+ else if(ch==='M'){rrf(px+16,py+22,8,16,2,'#8a5a3a');const c1=mixh('#dce6f2','#ff7a3a',warm),c2=mixh('#e6eef6','#ffb83a',warm),c3=mixh('#eef2f8','#e84a3a',warm);circ(px+20,py+16,13,c1);circ(px+10,py+22,9,c2);circ(px+30,py+22,9,c3);circ(px+16,py+11,5,c2);
+  if(warm<1){g.globalAlpha=1-warm;ell(px+20,py+5,9,4,'#ffffff');g.globalAlpha=1}}
+ else if(ch==='Y'){circO(px+20,py+28,10,'#ffffff','#c8d8ea');circO(px+20,py+14,7.5,'#ffffff','#c8d8ea');circ(px+17,py+13,1.2,'#3a3a44');circ(px+23,py+13,1.2,'#3a3a44');poly([px+20,py+15,px+20,py+17,px+26,py+16],'#ff8a3a');rrf(px+13,py+5,14,4,2,'#ff6a8a');rrf(px+16,py,8,6,2,'#ff6a8a')}
  else if(ch==='<'||ch==='>'){g.fillStyle=mix('#f4faff','#e6d8b8',warm);g.fillRect(px,py+6,40,28);const b=Math.sin(t/300)*2;const dx=ch==='>'?1:-1;poly([px+20+dx*10+b*dx,py+20,px+20+b*dx,py+12,px+20+b*dx,py+28],'#ff9cc6');if(!exitOpen(ch)){rrf(px+3,py+3,34,34,6,'#bfe2ff');rrf(px+7,py+7,26,26,4,'#e3f4ff');g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(px+11,py+12);g.lineTo(px+17,py+26);g.stroke()}const lb=(m.exl&&m.exl[ch])||'';if(lb){font(9);const lw=g.measureText(lb).width+10;const lx=ch==='>'?px+38-lw:px+2;rrf(lx,py-12,lw,14,7,'rgba(255,255,255,.9)');text(lb,lx+lw/2,py-5,9,'#ff5f9a')}}
  else if(ch==='^'||ch==='v'){g.fillStyle=mix('#f4faff','#e6d8b8',warm);g.fillRect(px+6,py,28,40);
   if(ch==='^'&&!exitOpen('^')){rrf(px+3,py+3,34,36,6,'#bfe2ff');rrf(px+7,py+7,26,28,4,'#e3f4ff');g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(px+11,py+12);g.lineTo(px+17,py+26);g.stroke()}
@@ -1648,7 +1883,7 @@ function tileDraw(ch,x,y,warm,tx,ty,m,t){
 }
 function prepFlowers(m){if(m.flowers)return;m.flowers=[];m.rows.forEach((r,y)=>{for(let x=0;x<9;x++)if(r[x]==='F')m.flowers.push(y*9+x)})}
 function drawMapWorld(id,warm,t,withPlayer){const m=MAPS[id];prepFlowers(m);
- const BG={oshiro:['#dcecff','#fff0f6'],hana:['#e4f2ff','#aee08e'],fukamori:['#dde8f4','#8fcf86'],kinoko:['#e4ecf6','#c2e29a'],oka:['#d4dcf4','#cfe6b0'],kumo:['#e2eaf6','#bfe0ff'],sora:['#e2eaf6','#c8ecd8'],niji:['#e6e4f6','#ffe8f4'],hama:['#e8eaf2','#f6e6c4'],umi:['#cfdcee','#a8dcf4'],shinkai:['#bcc6dc','#7cbce0']};const bg=BG[id]||['#e9f4ff','#c4e9a4'];g.fillStyle=mix(bg[0],bg[1],warm);g.fillRect(0,0,360,560);
+ const BG={oshiro:['#dcecff','#fff0f6'],hana:['#e4f2ff','#aee08e'],fukamori:['#dde8f4','#8fcf86'],kinoko:['#e4ecf6','#c2e29a'],oka:['#d4dcf4','#cfe6b0'],kumo:['#e2eaf6','#bfe0ff'],sora:['#e2eaf6','#c8ecd8'],niji:['#e6e4f6','#ffe8f4'],hama:['#e8eaf2','#f6e6c4'],umi:['#cfdcee','#a8dcf4'],shinkai:['#bcc6dc','#7cbce0'],haru:['#e4ecf4','#d8f0c0'],natsu:['#e2eaf2','#a8e0a0'],aki:['#e6e6ee','#f0d8a0'],fuyu:['#dfe6f0','#f6f9ff']};const bg=BG[id]||['#e9f4ff','#c4e9a4'];g.fillStyle=mix(bg[0],bg[1],warm);g.fillRect(0,0,360,560);
  if(id==='niji'&&warm>0.02){g.globalAlpha=warm*0.55;g.lineWidth=9;for(let i=0;i<6;i++){g.strokeStyle=NIJI[i];g.beginPath();g.arc(180,330,190-i*9,Math.PI,0);g.stroke()}g.globalAlpha=1}
  if(id==='oka'){for(let i=0;i<14;i++){const a=0.35+0.35*Math.sin(t/500+i*1.3);g.globalAlpha=a;star((i*67)%340+10,(i*113)%520+20,3,'#fff6b0',0);g.globalAlpha=1}}
  // じめんの もよう
@@ -1675,7 +1910,11 @@ function drawNpc(id,n,t){const px=n.x*40+20,py=n.y*40+37;
   if(locked){g.globalAlpha=0.5;rrf(px-20,py-42,40,44,8,'#bfe2ff');g.globalAlpha=1}
   g.save();g.translate(px+12,py-40+b);g.strokeStyle='#5aaaf0';g.lineWidth=2;for(let i=0;i<3;i++){g.beginPath();const a=i*Math.PI/3;g.moveTo(-Math.cos(a)*5,-Math.sin(a)*5);g.lineTo(Math.cos(a)*5,Math.sin(a)*5);g.stroke()}g.restore()}
 }
-function drawMap(t){const w=dispWarm[S.map];drawMapWorld(S.map,w,t,true);drawSnow((1-w)*0.85);
+function drawSeasonFx(id,w,t){const se=MAPS[id].season;if(!se||w<0.3)return;
+ if(se==='fuyu'){drawSnow(0.5);return}
+ g.globalAlpha=Math.min(1,w)*0.7;for(let i=0;i<snow.length;i+=2){const f=snow[i];if(se==='haru'){ell(f.x,f.y,2.6,1.6,'#ffb8d2',f.d+t/500)}else if(se==='aki'){ell(f.x,f.y,3.2,2,i%4?'#ff8a3a':'#ffc03a',f.d+t/400)}else if(se==='natsu'&&i%6===0){g.globalAlpha=0.5+0.5*Math.sin(t/300+i);circ(f.x,(f.y*0.6)%520,2,'#fff6a0');g.globalAlpha=Math.min(1,w)*0.7}}g.globalAlpha=1}
+function drawMap(t){if(UI.house){drawHouseRoom(t);return}const w=dispWarm[S.map];drawMapWorld(S.map,w,t,true);drawSnow((1-w)*0.85);drawSeasonFx(S.map,w,t);
+ if(S.map==='fuyu'){const pk=S.poka===undefined?POKA_MAX:S.poka;rrf(8,40,150,26,13,'rgba(255,255,255,.9)');text('ぽかぽか',16,53,11,'#ff6a3a','left');for(let i=0;i<5;i++){const on=pk>i*2;circ(76+i*16,53,6,on?'#ff8a4a':'#d8e4f0');if(on)circ(76+i*16,51,2.5,'#ffd84a')}}
  if(UI.sparkle&&t-UI.sparkle.at<800){const p=(t-UI.sparkle.at)/800;g.globalAlpha=1-p;for(let i=0;i<6;i++){const a=i*1.047;star(UI.sparkle.x+Math.cos(a)*p*26,UI.sparkle.y+Math.sin(a)*p*26-p*10,5,'#ffd84a')}g.globalAlpha=1}
  // ばしょの なまえ・コイン
  font(13);const nm=MAPS[S.map].name;const tw=g.measureText(nm).width;rrf(8,8,tw+20,26,13,'rgba(255,255,255,.88)');text(nm,18+tw/2,21,13,'#ff5f9a');
@@ -1760,7 +1999,7 @@ function drawTitle(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0
  g.globalAlpha=0.6;ell(180,470,260,60,'#ffffff');g.globalAlpha=1;drawSnow(0.9);
  for(let i=0;i<7;i++){const a=t/1500+i*0.9;star(180+Math.cos(a)*150,120+Math.sin(a*1.3)*40,4+(i%3)*2,i%2?'#ffffff':'#ffd84a',a)}
  text('ユーピーの',180,92,32,'#ffffff','center','#ff6fa8');text('ぼうけん',180,146,50,'#ff4f97','center','#ffffff');
- text('おためし その5',180,196,15,'#7a6aa8');text(isNet?'ネットの ばん 11がつ26にち・2':'おうちの ばん 11がつ26にち・2',180,622,11,'#a898b8');
+ text('おためし その5',180,196,15,'#7a6aa8');text(isNet?'ネットの ばん 12がつ5にち・きせつ':'おうちの ばん 12がつ5にち・きせつ',180,622,11,'#a898b8');
  ent(drawYupi,140,430,3.2,{hen:1,mood:'happy',t,dress:'pink'});ent(drawPen,250,440,3.4,{mood:'happy'});
  rrf(70,462,220,56,28,'#ff6fa8');text('あそぶ',180,490,24,'#ffffff');
 }
@@ -1777,9 +2016,10 @@ function drawSlots(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0
 function drawEnd(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#ffd6ec');gr.addColorStop(1,'#fff6d6');g.fillStyle=gr;g.fillRect(0,0,W,H);
  g.globalAlpha=0.7;poly([230,250,262,170,294,250],'#cfe8ff');poly([250,250,262,140,274,250],'#e8f6ff');rrf(214,220,96,40,4,'#cfe8ff');g.globalAlpha=1;
  for(let i=0;i<10;i++){const a=t/900+i*0.63;star(180+Math.cos(a)*160,300+Math.sin(a)*240,4,NIJI[i%6],a)}
- text(S.end5?'おためし その5':S.end4?'おためし その4':S.end3?'おためし その3':S.end2?'おためし その2':'おためし その1',180,96,24,'#ff4f97','center','#ffffff');text('おしまい',180,140,40,'#ff4f97','center','#ffffff');
+ text(S.end6?'おためし その6':S.end5?'おためし その5':S.end4?'おためし その4':S.end3?'おためし その3':S.end2?'おためし その2':'おためし その1',180,96,24,'#ff4f97','center','#ffffff');text('おしまい',180,140,40,'#ff4f97','center','#ffffff');
  ent(drawYupi,130,430,3,{hen:1,mood:'happy',t,dress:S.dress});ent(drawPen,230,440,3.2,{mood:'happy'});
- if(S.end5){text('うみに うたが もどった！',180,500,18,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.marin.draw,300,440,2,{mood:'happy',t})}
+ if(S.end6){text('きせつが また まわりだした！',180,500,18,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.kururi.draw,300,440,2,{mood:'happy',t})}
+ else if(S.end5){text('うみに うたが もどった！',180,500,18,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.marin.draw,300,440,2,{mood:'happy',t})}
  else if(S.end4){text('そらに にじが かかった！',180,500,18,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.serena.draw,300,440,2,{mood:'happy',t})}
  else if(S.end3){text('ほしの おかに ひかりが もどった！',180,500,17,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.stella.draw,300,440,2,{mood:'happy',t})}
  else if(S.end2){text('せかいに はるが きた！',180,500,18,'#6a5a8a');text('また あそびに きてね',180,536,22,'#6a5a8a');ent(EN.frol.draw,300,440,2,{mood:'happy',t})}else{text('とおくの こおりの おしろへ…',180,500,18,'#6a5a8a');text('つづく',180,536,24,'#6a5a8a')}
@@ -1805,9 +2045,9 @@ function drawMenu(t){
   rrf(TAB_F[0],TAB_F[1],TAB_F[2],TAB_F[3],14,bagTab==='fuku'?'#ffa83a':'#f0e4ec');text('ふだんぎ',TAB_F[0]+TAB_F[2]/2,TAB_F[1]+14,14,bagTab==='fuku'?'#ffffff':'#b89aa8');
   if(bagTab==='fuku'){Object.keys(FUKU).forEach((k,i)=>{const x=14+(i%5)*67,y=334+Math.floor(i/5)*124;rrf(x,y,63,118,14,S.fuku===k?'#fff0d8':'#ffffff');if(S.fuku===k){g.strokeStyle='#ffa83a';g.lineWidth=3;rrp(x,y,63,118,14);g.stroke()}
    ent(drawYupi,x+31,y+88,1.0,{hen:0,mood:'happy',t,fuku:k});text(FUKU[k].name,x+31,y+105,11,'#6a5a7a')})}
-  else Object.keys(DRESS).forEach((k,i)=>{const x=14+(i%5)*67,y=330+Math.floor(i/5)*128;const has=S.dresses[k];rrf(x,y,63,122,14,S.dress===k?'#ffe0ee':'#ffffff');if(S.dress===k){g.strokeStyle='#ff6fa8';g.lineWidth=3;rrp(x,y,63,122,14);g.stroke()}
-   if(has)ent(drawYupi,x+31,y+86,1.0,{hen:1,mood:'happy',t,dress:k});else text('？',x+31,y+52,28,'#d8d0e0');
-   const nm=has?DRESS[k].name:(DRESS[k].gift?'？？？':'おみせで かえる');font(9);const ls=wrap(nm,58).slice(0,2);ls.forEach((l,j)=>text(l,x+31,y+(ls.length>1?102:108)+j*12,9,'#6a5a7a'))})}
+  else Object.keys(DRESS).forEach((k,i)=>{const R=dressRect(i),x=R[0],y=R[1],dw=R[2],cx=x+dw/2;const has=S.dresses[k];rrf(x,y,dw,122,14,S.dress===k?'#ffe0ee':'#ffffff');if(S.dress===k){g.strokeStyle='#ff6fa8';g.lineWidth=3;rrp(x,y,dw,122,14);g.stroke()}
+   if(has)ent(drawYupi,cx,y+86,dw<60?0.9:1.0,{hen:1,mood:'happy',t,dress:k});else text('？',cx,y+52,28,'#d8d0e0');
+   const nm=has?DRESS[k].name:(DRESS[k].gift?'？？？':'おみせで かえる');font(9);const ls=wrap(nm,dw-5).slice(0,2);ls.forEach((l,j)=>text(l,cx,y+(ls.length>1?102:108)+j*12,9,'#6a5a7a'))})}
  else if(menuMode==='arena')drawArena(t);
  else if(menuMode==='zukan'){const n=ZUKAN.filter(z=>S.friends[z]).length;text(n+' / '+ZUKAN.length+' にん',336,71,14,'#8a7a9a','right');
   const pages=Math.ceil(ZUKAN.length/6);if(zPage>=pages)zPage=0;
