@@ -704,6 +704,12 @@ Object.assign(EN,{
   ans:[['ゆっくりで いいよ。 ちゃんと きいてるよ','もっと はやく しゃべってね','もも たべよう！','ねむいの？'],['カモくんの おはなし、 ききたいな','しゃべらなくて いいよ','ぶどう がり しよう！','パン たべる？']],
   phaseLine:['…まって くれるの？ でも…'],ok:['…ほんとう？'],ng:['…やっぱり だめだ…'],
   after:['…あしの こおりが とけた。','ゆっくり はなしても、 ユーピーは まって くれた。 ありがとう！','ぼく、 ふじさんの みえる やまに すんでるんだ。 また きてね。'],map:['ゆっくり おはなし しようね。'],zukan:'やまなしの やまに すむ カモシカ。 けんの どうぶつ。'},
+ manu:{want:'ゆっくりで いいよ、 ここに いるよって いって ほしい',name:'マヌルネコの マヌ',tip:'マヌは だれかと なかよく なるのが こわくて、 ひとりで いようと してるペン。',short:'マヌ',draw:drawManu,bs:2.4,ms:0.72,zs:1.4,max:44,atk:'こおりの けだま',proj:'snow',speed:1110,win:0.64,regen:3,coin:150,
+  intro:'……。 じーっ。 …こないで。 マヌは ひとりで へいき だマヌ。',
+  hints:[['なかよく なっても、 いつか いなく なるかも しれないマヌ','だったら はじめから ひとりが いいマヌ'],['ほんとは ずっと みてたマヌ','でも ちかづくのは まだ こわいマヌ']],
+  ans:[['いなく なるのが こわかったんだね','こわがりだね','ゆきあそび しよう！','ねむいの？'],['ゆっくりで いいよ。 わたしは ここに いるよ','はやく なかよく なろうよ','そり すべろう！','パン たべる？']],
+  phaseLine:['…こわかった。 でも…'],ok:['…ほんとう？'],ng:['…やっぱり ひとりで いいマヌ。'],
+  after:['…ふかふかの けが、 ふわっと ふくらんだ。','ユーピーは まって くれたマヌ。 …マヌ、 ユーピーと いっしょに いきたいマヌ。'],map:['…となりに いて あげるマヌ。'],zukan:'さむくて たかい ところに すむ マヌルネコ。 けが ふかふか。'},
  rai:{want:'えらばれなくても あそびたいって いって ほしい',name:'ライチョウの ライちゃん',tip:'ライちゃんは チームわけで さいごまで えらばれなくて、 しょんぼり してるペン。',short:'ライちゃん',draw:drawRai,bs:2.6,ms:0.8,zs:1.6,max:42,atk:'こおりの はね',proj:'feather',speed:1120,win:0.64,regen:3,coin:130,
   intro:'こないで！ どうせ ライなんか、 いても いなくても いいんでしょ！',
   hints:[['ゆきがっせんの チームわけで、 さいごまで えらばれなかったの','ずっと ひとりで まってた'],['ライ、 いらない こ なのかな','もう だれとも あそばない']],
@@ -717,7 +723,7 @@ Object.assign(EN,{
   phaseLine:['…わすれなくて いいの？ でも…'],ok:['…ほんとう？'],ng:['キャン！ ちがう！'],
   after:['…しっぽが ぶんぶん うごきだした！','まえの ともだちに てがみを かいて、 ユーピーとも あそぶ！','どっちも だいじな ともだち だもんね。 ありがとう！'],map:['まえの まちの ともだちに てがみ かいたよ！'],zukan:'とうきょうに ひっこして きた こいぬ。 ともだちを たいせつに する。'}
 });
-const ZUKAN=['milk','cocoa','pote','kurumi','meme','holly','mofu','suno','lili','popo','frol','luna','pipi','don','kero','maimai','kinon','chikuri','uru','stella','goro','fuwa','churi','soyo','piko','kon','kuu','ryu','miru','serena','choki','kara','ruka','nyoro','yura','puku','orca','marin','mogu','piyo','asa','kabu','ton','mino','kojo','kururi','kamo','rai','chiwa'];
+const ZUKAN=['milk','cocoa','pote','kurumi','meme','holly','mofu','suno','lili','popo','frol','luna','pipi','don','kero','maimai','kinon','chikuri','uru','stella','goro','fuwa','churi','soyo','piko','kon','kuu','ryu','miru','serena','choki','kara','ruka','nyoro','yura','puku','orca','marin','mogu','piyo','asa','kabu','ton','mino','kojo','kururi','kamo','rai','chiwa','manu'];
 const STAT={
  jii:{name:'おじいさん',draw:drawJii,cold:'おじいさんが カチコチに こおってる… うごかない。',warm:['おや、 わしは ねむって おったのかの？ ありがとうよ、 ユーピー。','きたの もりにも カチコチの こが いるそうじゃ。']},
  kenta:{name:'ケンタくん',draw:drawKenta,cold:'ケンタくんが カチコチに こおってる… うごかない。',warm:['ユーピー！ さむかったー！ たすけて くれて ありがとう！','まちの どこかに キラキラが かくれてるんだって！']},
@@ -732,7 +738,6 @@ const STAT={
  kisetsu:{name:'ハムスターの ハムせんせい',draw:drawHamu,label:'きせつ'},
  ugu:{name:'ウグイスの ホーホ',draw:drawUgu,label:'まめちしき'},
  saru:{name:'おさるの ユッコ',draw:drawSaru,label:'まめちしき'},
- manu:{name:'マヌルネコの マヌ',draw:drawManu},
  yuri:{name:'ユリカモメの ユリさん',draw:drawYuri,label:'まめちしき'}
 };
 
@@ -753,7 +758,7 @@ const MAPS={
   'T.......>',
   'T.......T',
   'TTTTvTTTT'],
-  npcs:[{id:'ena',x:2,y:12,st:1},{id:'cocoa',x:3,y:2},{id:'ruru',x:7,y:2,st:1},{id:'milk',x:6,y:4},{id:'pote',x:5,y:9},{id:'jii',x:6,y:7,st:1},{id:'kenta',x:3,y:11,st:1},{id:'manu',x:7,y:9,st:1,only:()=>!S.manu&&S.henSeen}],
+  npcs:[{id:'ena',x:2,y:12,st:1},{id:'cocoa',x:3,y:2},{id:'ruru',x:7,y:2,st:1},{id:'milk',x:6,y:4},{id:'pote',x:5,y:9},{id:'jii',x:6,y:7,st:1},{id:'kenta',x:3,y:11,st:1}],
   friends:['milk','cocoa','pote'],exl:{'>':'がっこう','<':'きせつ','v':'えき'},
   hidden:[{k:'m1',x:1,y:1,item:'coin',n:10},{k:'m2',x:8,y:5,item:'candy'},{k:'m3',x:4,y:6,item:'hoshi'},{k:'m4',x:1,y:8,item:'coin',n:10},{k:'m5',x:7,y:11,item:'coin',n:15},{k:'m6',x:2,y:9,item:'cocoa'},{k:'m7',x:0,y:11,item:'coin',n:20}]},
  hana:{name:'はなの もり',rows:[
@@ -1060,7 +1065,7 @@ MAPS.fuyu={name:'ふゆの むら',season:'fuyu',cold:1,rows:[
   'T.......T',
   'T.......T',
   'TTTTvTTTT'],
-  npcs:[{id:'ena',x:1,y:12,st:1},{id:'kisetsu',x:6,y:12,st:1,qz:'kisetsu'},{id:'kojo',x:6,y:9},{id:'kururi',x:4,y:1}],
+  npcs:[{id:'ena',x:1,y:12,st:1},{id:'kisetsu',x:6,y:12,st:1,qz:'kisetsu'},{id:'kojo',x:6,y:9},{id:'kururi',x:4,y:1},{id:'manu',x:2,y:8,only:()=>!!S.end6&&!S.manu}],
   friends:['kojo','kururi'],
   hidden:[{k:'fu1',x:2,y:5,item:'coin',n:55},{k:'fu2',x:6,y:5,item:'hoshi'},{k:'fu3',x:2,y:10,item:'candy'},{k:'fu4',x:8,y:3,item:'coin',n:55},{k:'fu5',x:7,y:11,item:'cocoa'}]};
 MAPS.yamanashi={name:'やまなし',ken:1,exl:{'v':'えき'},rows:[
@@ -1270,7 +1275,7 @@ async function newsMsgs(){
  if(S.lv>1&&!S.lvSeen){S.lvSeen=1;save();await say('ペンちゃん','ユーピー、 みんなを たすけて つよく なってたペン！ いまは レベル '+S.lv+' だペン！');await say('ペンちゃん','レベルが あがると ハートが ふえたり、 パワーが あがったり するペン！')}
  if(S.end2&&!S.ch3Msg){S.ch3Msg=1;save();await say('ペンちゃん','あれ…？ はなの もりの ひだりの ほうから、 まだ つめたい かぜが ふいてくるペン。');await say('ペンちゃん','もりの もっと おくに、 カチコチの こが いるかも！ いって みるペン！')}
  if(S.end4&&!S.ch5Msg){S.ch5Msg=1;save();await say('ペンちゃん','みて！ にじの しまの ひだりに、 うみへ つづく みちが できたペン！');await say('ペンちゃん','うみにも カチコチの こが いるかも！ いって みるペン！')}
- if(S.henSeen&&!S.manu&&!S.manuMsg){S.manuMsg=1;save();await say('ペンちゃん','ユーピー、 ポプラの まちに もふもふの ねこさんが いるって うわさペン！');await say('ペンちゃん','まちの みぎの ほうペン。 あいに いって みるペン！')}
+ if(S.end6&&!S.friends.manu&&!S.manuMsg2){S.manuMsg2=1;save();await say('ペンちゃん','ユーピー、 ふゆの むらに まだ こおってる もふもふの こが いるって うわさペン！');await say('ペンちゃん','あきの やまの きたの みちから、 ふゆの むらに いって みるペン！')}
  if(S.end6&&!S.ch7Msg){S.ch7Msg=1;save();await say('ペンちゃん','ユーピー、 ポプラの まちの したに えきが できたペン！');await say('ペンちゃん','きしゃに のると、 にほんの いろんな けんに いけるペン。 まずは ふじさんの ある やまなしから いって みるペン！')}
  if(S.end5&&!S.ch6Msg){S.ch6Msg=1;save();await say('ペンちゃん','ユーピー、 たいへんペン！ こおりは とけたのに、 さくらも さかないし、 はっぱの いろも かわらないペン。');await say('ペンちゃん','きせつの とけいが とまってるみたいペン！ ポプラの まちの ひだりに、 きせつの くにへの みちが できたペン！')}
  if(S.end3&&!S.ch4Msg){S.ch4Msg=1;save();await say('ペンちゃん','みて！ ほしの おかの うえに にじの はしが かかったペン！');await say('ペンちゃん','にじを わたると そらの うえに いけるペン！ そらにも カチコチの こが いるかも！')}}
@@ -1356,7 +1361,8 @@ async function penHint(){
  const NEXT={mizuumi:'きたの みちから おしろへ いくペン！',oshiro:'おくの フロルに あいに いくペン！',fukamori:'きたの みちから きのこの もりへ いくペン！',kinoko:'きたの みちから ほしの おかへ いくペン！',oka:S.end3?'おかの うえの にじの はしから そらへ いけるペン！':'おかの うえの ステラに あいに いくペン！',kumo:'きたの みちから そらの にわへ いくペン！',sora:'きたの みちから にじの しまへ いくペン！',niji:S.end4?'にじの しまの ひだりの みちから うみへ いけるペン！':'おくの セレナに あいに いくペン！',hama:'きたの みちから うみの なかへ いくペン！',umi:'きたの みちから しんかいへ いくペン！',shinkai:'おくの マリンに あいに いくペン！',haru:'きたの みちから なつの はらへ いくペン！',natsu:'きたの みちから あきの やまへ いくペン！',aki:'きたの みちから ふゆの むらへ いくペン！',fuyu:'おくの クルリに あいに いくペン！',yamanashi:'えきから ポプラの まちに かえれるペン。',tokyo:'えきから ポプラの まちに かえれるペン。',nagano:'えきから ポプラの まちに かえれるペン。'};
  const SEA=['hama','umi','shinkai'].includes(S.map);const KS=['haru','natsu','aki','fuyu','yamanashi','nagano','tokyo'].includes(S.map);const c3=['fukamori','kinoko','oka','kumo','sora','niji','hama','umi','shinkai','haru','natsu','aki','fuyu','yamanashi','nagano','tokyo'].includes(S.map),c2=['mizuumi','oshiro'].includes(S.map);
  const nextKen=Object.keys(KENS).find(k=>kenState(k)==='ikeru');
- if(S.end6&&MAPS[S.map].ken&&MAPS[S.map].friends.some(f=>!S.friends[f])){const f=MAPS[S.map].friends.find(f=>!S.friends[f]);t=EN[f].short+'に はなしかけるペン！ 「まめちしき」の こは、 この けんの ことを おしえて くれるペン！'+(MAPS[S.map].cold?' さむく なったら いえで あったまるペン！':'')}
+ if(S.end6&&S.map==='fuyu'&&!S.friends.manu)t='こおってる マヌに はなしかけるペン！ マヌは こわがりみたいペン。 あせらないで ことばを えらぶペン！';
+ else if(S.end6&&MAPS[S.map].ken&&MAPS[S.map].friends.some(f=>!S.friends[f])){const f=MAPS[S.map].friends.find(f=>!S.friends[f]);t=EN[f].short+'に はなしかけるペン！ 「まめちしき」の こは、 この けんの ことを おしえて くれるペン！'+(MAPS[S.map].cold?' さむく なったら いえで あったまるペン！':'')}
  else if(S.end6&&nextKen)t='ポプラの まちの したの えきから、 にほんちずで '+nextKen+'へ いけるペン！';
  else if(S.end6&&S.ken)t='いける けんは ぜんぶ たすけたペン！ ほかの けんは まだ じゅんびちゅう ペン。 れんしゅうじょうや もんだいで あそぶペン！';
  else if(S.end6)t='きせつが また まわりだしたペン！ ハムせんせいの きせつの もんだいや、 れんしゅうじょうで あそぶペン！';
@@ -1387,7 +1393,6 @@ async function arrive(){
 async function talkTo(n){
  if(n.id==='ruru'){await shopTalk();return}
  if(n.id==='ena'){await enaTalk();return}
- if(n.id==='manu'){await manuJoin();return}
  if(n.id==='ugu'){await uguTalk();return}
  if(n.id==='saru'){await saruTalk();return}
  if(n.id==='yuri'){await factTalk('ユリカモメの ユリさん','chiwa',TOKYO_FACTS,'yuriI',['クワッ！ とうきょうも こおっちゃったの。','こいぬの チワくんが こおってるの。 たすけて あげて！'],'また とうきょうに あそびに きてね！');return}
@@ -1450,6 +1455,7 @@ async function afterWin(id){
   await say('','にんぎょうやきを もらった！ 70 コイン もらった！');
   await say('ペンちゃん','にほんちずの とうきょうも きいろに なったペン！');
  }
+ if(id==='manu'){await manuJoin()}
  if(id==='kururi'){
   sfx.melt();await say('','とけいの はりが まわって、 はる、 なつ、 あき、 ふゆ… きせつが また まわりだした！');
   await say('きせつの とけいの せい クルリ','ユーピー、 これを どうぞ。 4つの きせつの いろの ドレスだよ。');
@@ -1581,13 +1587,11 @@ async function saruTalk(){const nm='おさるの ユッコ';
  while(true){await say(nm,NAGA_FACTS[i%NAGA_FACTS.length]);i++;S.saruI=i;save();const c=await choose([{t:'もっと きく'},{t:'おわる',col:'#b8b0c8'}]);if(c!==0)break}
  await say(nm,'さむく なったら おんせんに おいでね！ うきっ！')}
 async function manuJoin(){const nm='マヌルネコの マヌ';
- await say(nm,'……。 （じーっと こっちを みている）');
- await say('ペンちゃん','もふもふの ねこさんペン！ こんにちはペン！');
  await say(nm,'…マヌは マヌ。 マヌルネコ だマヌ。');
  await say(nm,'マヌは、 さむくて たかい やまの くさはらから きたマヌ。 モンゴルとか だマヌ。');
  await say(nm,'けが ふかふかだから、 さむいのは へっちゃら だマヌ。');
- await say('ユーピー','わあ、 もふもふ！ いっしょに こおった こを たすけに いかない？');
- await say(nm,'…べつに いいけど。 …ユーピーの こと、 さっきから みてたマヌ。 やさしい こ だマヌ。');
+ await say('ユーピー','マヌ、 いっしょに ぼうけん しようよ！');
+ await say(nm,'…べつに いいけど。 …ユーピーは やさしい こ だマヌ。');
  S.manu=1;save();sfx.melt();banner('マヌが なかまに なった！',1600,20);
  await say('','マヌルネコの マヌが なかまに なった！');
  await say('ペンちゃん','やったペン！ たたかいの ときは 「なかま」を おすと、 マヌの 「もふもふ ガード」が つかえるペン！');
@@ -1939,7 +1943,8 @@ const HINT={
  kururi:[['クルリは きせつを いやって いわれて つらかったペン。','おこらないで、 つらかった きもちを わかって あげるペン。'],['クルリは じぶんも いらないと おもってるペン。','ひとつだけ じゃなくて、 ぜんぶの きせつの ことを いうペン。'],['クルリは また いやって いわれるのが こわいペン。','とめたままに しないで、 いっしょに やる ことばが いいペン。']],
  kamo:[['カモくんは しゃべるのが ゆっくりで わらわれたペン。','はやくして じゃなくて、 まって いるよって つたえるペン。'],['カモくんは もう しゃべらないって きめちゃったペン。','だまって いいよ より、 カモくんの こえが ききたいって つたえるペン。']],
  rai:[['ライちゃんは さいごまで えらばれずに まってたペン。','ざんねん より、 まってた きもちを わかって あげるペン。'],['ライちゃんは じぶんが いらない こだと おもってるペン。','「つぎは」 じゃなくて、 いま ライちゃんと いたいって つたえるペン。']],
- chiwa:[['チワは まえの ともだちに あいたくて さみしいペン。','わすれなよ じゃなくて、 あいたい きもちを だいじに して あげるペン。'],['チワは まえの ともだちを わすれちゃうのが こわいペン。','あたらしい ともだちが できても、 まえの ともだちは きえないって つたえるペン。']]
+ chiwa:[['チワは まえの ともだちに あいたくて さみしいペン。','わすれなよ じゃなくて、 あいたい きもちを だいじに して あげるペン。'],['チワは まえの ともだちを わすれちゃうのが こわいペン。','あたらしい ともだちが できても、 まえの ともだちは きえないって つたえるペン。']],
+ manu:[['マヌは なかよく なっても いなく なるのが こわいペン。','こわがりだね じゃなくて、 こわかった きもちを わかって あげるペン。'],['マヌは まだ ちかづくのが こわいペン。','いそがせないで、 まってるよ、 ここに いるよって つたえるペン。']]
 };
 async function battle(id,dd){const d=dd||EN[id];mode='battle';
  B={id,d,ice:d.max,disp:d.max,hearts:maxHearts(),maxH:maxHearts(),gauge:startGauge(),phase:0,bubble:null,parts:[],pops:[],hen:false,henT:0,lunge:0,shake:0,hurt:0,flash:0,penHop:0,beam:0,guard:null,melt:0,at:now(),practice:!!dd};
@@ -2229,7 +2234,7 @@ function drawTitle(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0
  g.globalAlpha=0.6;ell(180,470,260,60,'#ffffff');g.globalAlpha=1;drawSnow(0.9);
  for(let i=0;i<7;i++){const a=t/1500+i*0.9;star(180+Math.cos(a)*150,120+Math.sin(a*1.3)*40,4+(i%3)*2,i%2?'#ffffff':'#ffd84a',a)}
  text('ユーピーの',180,92,32,'#ffffff','center','#ff6fa8');text('ぼうけん',180,146,50,'#ff4f97','center','#ffffff');
- text('おためし その5',180,196,15,'#7a6aa8');text(isNet?'ネットの ばん 12がつ6にち・マヌ':'おうちの ばん 12がつ6にち・マヌ',180,622,11,'#a898b8');
+ text('おためし その5',180,196,15,'#7a6aa8');text(isNet?'ネットの ばん 12がつ7にち・マヌ':'おうちの ばん 12がつ7にち・マヌ',180,622,11,'#a898b8');
  ent(drawYupi,140,430,3.2,{hen:1,mood:'happy',t,dress:'pink'});ent(drawPen,250,440,3.4,{mood:'happy'});
  rrf(70,462,220,56,28,'#ff6fa8');text('あそぶ',180,490,24,'#ffffff');
 }
